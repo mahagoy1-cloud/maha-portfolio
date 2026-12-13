@@ -1,5 +1,11 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Maha Alrasheed — graphic designer and digital artist based in Riyadh.">
+<meta name="theme-color" content="#F6F8F7">
 <title>Maha Portfolio Site</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;800&family=DM+Mono:wght@400&family=Poppins:wght@300;400;500;600&family=Anton&display=swap">
@@ -16,6 +22,8 @@
 }
 body[data-page="project"]{--bg:#0F0E12; --ink:#FFFFFF; --muted:#A9A8AE; --line:#34333A; --logo-ink:#FFFFFF; --logo-eye:#0F0E12}
 *{box-sizing:border-box}
+body{margin:0}
+[hidden]{display:none!important}
 html{scroll-behavior:auto}
 body{background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.5; transition:background .5s var(--ease), color .5s var(--ease); -webkit-font-smoothing:antialiased; overflow-x:hidden}
 a{color:inherit}
@@ -93,6 +101,7 @@ body[data-page="project"] .dock{--dk-bg:#2a2930; --dk-ink:#fff; --dk-on:#45444d;
 .dk-v{font-size:clamp(17px,4.6vw,21px); font-weight:500; letter-spacing:-.01em; text-decoration:none; text-align:left; padding:3px 0; position:relative}
 .dk-v::after{content:""; position:absolute; left:0; right:0; bottom:1px; height:1px; background:currentColor; transform:scaleX(0); transform-origin:left; transition:transform .4s var(--ease)}
 @media (hover:hover) and (pointer:fine){.dk-v:hover::after{transform:scaleX(1)}}
+@media (max-width:900px){.dk-pill,.dk-card{box-shadow:0 2px 12px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.5)!important}body[data-page="project"] .dk-pill,body[data-page="project"] .dk-card{box-shadow:0 2px 12px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.12)!important}}
 @media (max-width:520px){.dk-cards{justify-self:stretch; width:auto}.dk-pill{justify-self:center}.dk-pill a,.dk-pill button{padding:11px 22px}}
 .foot-row{font-size:13px; color:var(--muted); justify-content:space-between; padding-block:34px 120px!important}
 @media (prefers-reduced-motion:reduce) and (min-width:99999px){.dk-card{transition:opacity .2s, visibility 0s!important; translate:0 0; scale:1}}
