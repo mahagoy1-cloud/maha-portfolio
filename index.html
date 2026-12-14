@@ -256,6 +256,14 @@ h1{font-size:clamp(34px,4vw,56px)}
 .yn-t{position:absolute; left:0; top:0; right:0}
 .yn-t.typing::after{content:''; display:inline-block; width:1px; height:1em; margin-left:2px; vertical-align:-.12em; background:currentColor; animation:ynb .7s steps(1) infinite}
 @keyframes ynb{50%{opacity:0}}
+/* hint under the Art styles heading: typed */
+.hint-w{position:relative; display:inline-block; white-space:nowrap}
+.hint-g{visibility:hidden}
+.hint-t{position:absolute; left:0; top:0; white-space:nowrap}
+.hint-t.typing::after{content:''; display:inline-block; width:1px; height:1em; margin-left:2px; vertical-align:-.15em; background:currentColor; animation:ynb .7s steps(1) infinite}
+.st-hint .arw{opacity:0; transition:opacity .5s}
+.st-hint.typed .arw{opacity:1}
+
 .meta4 dd{margin:0; font-size:clamp(14px,1.3vw,18px); overflow-wrap:anywhere}
 .what .jar{height:clamp(44px,5vw,64px); width:auto; margin:0 auto 18px}
 .panel{border-radius:clamp(18px,3vw,40px); overflow:hidden; color:#111; --muted:#6A6A70; --line:#D4D3CE}
@@ -1326,6 +1334,40 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
       }, delay);
     });
   }
+
+
+  /* ---- typewriter for the hint under the Art styles heading ---- */
+  (function(){
+    var head = D.querySelector('.st-h'), hint = D.querySelector('.st-hint0'); if (!head || !hint) return;
+    var rm = matchMedia('(prefers-reduced-motion:reduce)').matches, started = false, parts = [];
+    [hint.querySelector('.hd'), hint.querySelector('.ht')].forEach(function(el){
+      if (!el) return;
+      var tn = el.firstChild; if (!tn || tn.nodeType !== 3) return;
+      var full = tn.nodeValue.trim(), w = D.createElement('span');
+      w.className = 'hint-w'; w.innerHTML = '<span class="hint-g" aria-hidden="true"></span><span class="hint-t" aria-hidden="true"></span>';
+      w.firstChild.textContent = full; el.replaceChild(w, tn); el.setAttribute('aria-label', full);
+      el.insertBefore(D.createTextNode(' '), w.nextSibling);
+      parts.push({t: w.lastChild, full: full, vis: el});
+    });
+    function run(){
+      if (started) return; started = true;
+      var vis = parts.filter(function(p){ return getComputedStyle(p.vis).display !== 'none'; })[0] || parts[0];
+      parts.forEach(function(p){ p.t.textContent = ''; });
+      if (!vis) { hint.classList.add('typed'); return; }
+      if (rm){ vis.t.textContent = vis.full; hint.classList.add('typed'); return; }
+      setTimeout(function(){
+        var k = 0; vis.t.classList.add('typing');
+        (function step(){
+          vis.t.textContent = vis.full.slice(0, ++k);
+          if (k < vis.full.length) setTimeout(step, 30 + Math.random() * 35);
+          else { vis.t.classList.remove('typing'); hint.classList.add('typed'); }
+        })();
+      }, 900);
+    }
+    parts.forEach(function(p){ p.t.textContent = ''; });
+    if (head.classList.contains('in')) run();
+    new MutationObserver(function(){ if (head.classList.contains('in')) run(); }).observe(head, {attributes:true, attributeFilter:['class']});
+  })();
 
   /* ---- routing with a blur-focus page change ---- */
   function name(){ var h = (location.hash || '').replace('#',''); return pages[h] ? h : 'home'; }
