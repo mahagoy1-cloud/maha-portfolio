@@ -545,23 +545,20 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
 .hn-hb .hn-hero{display:block; width:min(100%,clamp(300px,50vw,700px)); height:auto; margin:0 auto clamp(18px,2.6vw,34px); overflow:visible}
 .hc .r1{fill:#fe0000}.hc .r2{fill:#f20000}.hc .sk{fill:#f7caca}.hc .sk2{fill:#f9c0c0}.hc .pk{fill:#fe9fa7}.hc .gr{fill:#d0d0d0}
 .hc-grid{fill:none; stroke:#000; stroke-width:2; opacity:.12}
-.hc-torso{animation:hct 1.3s cubic-bezier(.45,0,.55,1) infinite}
-.hc-legs{transform-origin:590px 1010px; animation:hcg 1.3s cubic-bezier(.45,0,.55,1) infinite}
-.hc-head{transform-origin:590px 450px; animation:hch 1.3s ease-in-out infinite alternate}
-.hc-hl{transform-origin:432px 690px; animation:hcl .65s ease-in-out infinite alternate}
-.hc-hr{transform-origin:738px 690px; animation:hcr .65s ease-in-out infinite alternate}
+.hc-torso{animation:hct 4s ease-in-out infinite}
+.hc-head{transform-origin:590px 450px; animation:hch 4s ease-in-out infinite alternate}
+.hc-hl{transform-origin:432px 690px; animation:hcl 4s ease-in-out infinite alternate}
+.hc-hr{transform-origin:738px 690px; animation:hcr 4s ease-in-out infinite alternate}
 .hc .bl{fill:#fe0000; transform-box:fill-box; transform-origin:50% 0; animation:hcb 1.6s cubic-bezier(.3,.7,.3,1) infinite}
 .hc .bl.b2{animation-delay:.12s}
 @keyframes hcb{0%{scale:.3 .02; opacity:1}30%{scale:1.1 1.12}45%{scale:1 1}78%{scale:1 1; opacity:1}100%{scale:1 1.1; opacity:0}}
 .hc-t{transform-box:fill-box; transform-origin:50% 50%; animation:hcw .5s steps(1,end) infinite}
 .hc .t2{animation-delay:-.17s}.hc .t3{animation-delay:-.33s}.hc .t4{animation-delay:-.08s}
-@keyframes hct{0%,100%{translate:0 0}40%{translate:0 -16px}72%{translate:0 0}86%{translate:0 4px}}
-@keyframes hcg{0%,100%{scale:1 1}40%{scale:1 1.012}72%{scale:1 1}86%{scale:1.025 .975}}
-@keyframes hch{from{rotate:-5deg}to{rotate:5deg}}
-@keyframes hcl{from{rotate:-14deg}to{rotate:10deg}}
-@keyframes hcr{from{rotate:10deg}to{rotate:-14deg}}
+@keyframes hct{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@keyframes hch{from{rotate:-1.6deg}to{rotate:1.6deg}}
+@keyframes hcl{from{rotate:-2deg}to{rotate:2deg}}
+@keyframes hcr{from{rotate:2deg}to{rotate:-2deg}}
 @keyframes hcw{0%{rotate:-.9deg; translate:-2px 0}33%{rotate:.7deg; translate:2px -1px}66%{rotate:-.3deg; translate:0 1px}}
-@media (hover:hover) and (pointer:fine){.hn-hb:hover .hc *{animation-duration:.8s}.hn-hb:hover .hc-hl,.hn-hb:hover .hc-hr{animation-duration:.4s}.hn-hb:hover .hc-t{animation-duration:.35s}}
 @media (prefers-reduced-motion:reduce){.hc *{animation:none!important}}
 /* Hanaji logo */
 .hn-hb .hn-logo{position:relative; width:clamp(170px,19vw,270px); aspect-ratio:1600/452; margin:0 0 clamp(20px,2.4vw,32px)}
