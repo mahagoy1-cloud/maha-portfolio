@@ -178,9 +178,9 @@ body[data-page="project"] .dk-pill,body[data-page="project"] .dk-card{background
 .shy-wrap .shy{display:block; width:100%}
 .shy-wrap .bx,.shy-wrap .bx-t{display:none}
 @media (hover:hover) and (pointer:fine) and (min-width:901px){
-.shy-wrap .bx{display:block; position:absolute; top:91%; left:calc(50% - var(--ph)*.556); width:calc(var(--ph)*1.129); height:1px; background:rgba(17,17,17,.3); pointer-events:none; transform:scaleX(0); transform-origin:left center; transition:transform 1.1s cubic-bezier(.65,0,.2,1)}
+.shy-wrap .bx{display:block; position:absolute; z-index:0; top:var(--ly,82%); left:calc(50% - var(--ph)*.556); width:calc(var(--ph)*1.129); height:1px; background:rgba(17,17,17,.3); pointer-events:none; transform:scaleX(0); transform-origin:left center; transition:transform 1.1s cubic-bezier(.65,0,.2,1)}
 .shy-wrap .bx em{position:absolute; left:0; top:12px; opacity:0; transition:opacity .6s .6s ease; font:400 11px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--muted); font-style:normal; white-space:nowrap}
-.shy-wrap .bx-t{display:block; position:absolute; z-index:4; top:calc(91% + 12px); right:calc(50% - var(--ph)*.552); text-align:right; font:500 calc(var(--ph)*.032)/1.3 var(--pop); letter-spacing:.04em; color:#111; opacity:0; translate:0 8px; transition:opacity .6s .5s ease, translate .9s .5s cubic-bezier(.22,.8,.2,1); pointer-events:none; white-space:nowrap}
+.shy-wrap .bx-t{display:block; position:absolute; z-index:4; top:calc(var(--ly,82%) + 12px); right:calc(50% - var(--ph)*.552); text-align:right; font:500 calc(var(--ph)*.032)/1.3 var(--pop); letter-spacing:.04em; color:#111; opacity:0; translate:0 8px; transition:opacity .6s .5s ease, translate .9s .5s cubic-bezier(.22,.8,.2,1); pointer-events:none; white-space:nowrap}
 .shy-wrap .bx-t small{display:block; margin-top:6px; font:400 11px/1 var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--muted)}
 .shy-wrap:hover .bx{transform:scaleX(1)}
 .shy-wrap:hover .bx em{opacity:1}
@@ -555,6 +555,9 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
 @media (max-width:700px){.wrap.sy>.hn-tees{grid-template-columns:minmax(0,1fr)}}
 .wrap.sy>.hn-end{display:grid; justify-items:center; text-align:center; gap:clamp(6px,1vw,14px); margin-top:clamp(56px,7vw,110px); padding-bottom:clamp(36px,5vw,70px)}
 .hn-end>img{width:clamp(110px,12vw,170px); height:auto; display:block}
+.shy-wrap{isolation:isolate}
+.shy-wrap .shy{position:relative; z-index:1}
+.shy-wrap:has(.shy[data-proj="Hanaji"]){--ly:76%}
 .shy-wrap .shy[data-proj="Hanaji"]{width:min(calc(var(--ph)*.7),88%); margin-inline:auto; rotate:-5deg; animation:bob 8s ease-in-out infinite; transition:scale .9s cubic-bezier(.22,.8,.2,1), rotate 1s cubic-bezier(.22,.8,.2,1); will-change:rotate,scale}
 @media (hover:hover) and (pointer:fine){.shy-wrap:hover .shy[data-proj="Hanaji"]{scale:1.04; rotate:-9deg}}
 @media (prefers-reduced-motion:reduce){.shy-wrap .shy[data-proj="Hanaji"]{animation:none}}
@@ -769,7 +772,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
     </a><span class="tag" data-reveal style="--d:6"><i></i>TRY — Event app</span></div>
   </div>
   <div class="work2">
-    <div class="shy-wrap"><img class="shy" data-proj="Shyatin" data-cat="Merch · Branding" data-scrub src="img/s-merch.webp" width="2757" height="2451" alt="White Shyatin t-shirt with the Shyatin logo" loading="lazy" decoding="async"><span class="bx" aria-hidden="true"><em>Merch · Branding</em></span><span class="bx-t" aria-hidden="true">SHYATIN<small>Brand &amp; Web · 2026</small></span></div>
+    <div class="shy-wrap"><img class="shy" data-proj="Shyatin" data-cat="Merch · Branding" data-scrub src="img/s-merch-cut.webp" width="1800" height="1600" alt="White Shyatin t-shirt with the Shyatin logo" loading="lazy" decoding="async"><span class="bx" aria-hidden="true"><em>Merch · Branding</em></span><span class="bx-t" aria-hidden="true">SHYATIN<small>Brand &amp; Web · 2026</small></span></div>
     <span class="tag" data-reveal><i></i>Shyatin — Merch</span>
   </div>
   <div class="work2" data-go="hanaji">
