@@ -389,7 +389,7 @@ h1{font-size:clamp(34px,4vw,56px)}
 @media (max-width:900px){.next{padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}}
 .big-link{font-size:clamp(28px,5vw,64px); font-weight:600; letter-spacing:-.03em; text-decoration:none; transition:translate .5s var(--ease)}
 @media (hover:hover) and (pointer:fine){.big-link:hover{translate:12px 0}}
-.veil{will-change:opacity; position:fixed; inset:0; z-index:70; pointer-events:none; background:var(--vbg,#F6F8F7); opacity:0; visibility:hidden; display:grid; place-items:center; --vink:#111}
+.veil{will-change:opacity; position:fixed; inset:0; z-index:70; pointer-events:none; background:var(--vbg,#FFFFFF); opacity:0; visibility:hidden; display:grid; place-items:center; --vink:#111}
 .veil video{width:clamp(150px,20vw,240px); height:auto; opacity:0; scale:.88; pointer-events:none; transform:translateZ(0)}
 @media (min-width:901px){.veil video{width:clamp(110px,11vw,170px)}}
 @media (max-width:700px){.veil video{width:104px}}
@@ -1343,7 +1343,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
     if (false){ swap(); return; }
     busy = true;
     var dark = false, v = D.getElementById('veil'); /* the loader art is black on white, so the curtain is always light */
-    v.style.setProperty('--vbg', '#F6F8F7'); v.style.setProperty('--vink', dark ? '#FFFFFF' : '#111111');
+    v.style.setProperty('--vbg', '#FFFFFF'); v.style.setProperty('--vink', dark ? '#FFFFFF' : '#111111');
     v.className = dark ? 'veil dk' : 'veil'; void v.offsetWidth; v.classList.add('cover'); try { var lv = D.getElementById('loader'); lv.muted = true; lv.currentTime = 0; var lp = lv.play(); if (lp && lp.catch) lp.catch(function(){}); } catch(_) {}
     
     setTimeout(function(){
