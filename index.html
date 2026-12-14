@@ -558,6 +558,9 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
 .shy-wrap{isolation:isolate}
 .shy-wrap .shy{position:relative; z-index:1}
 .shy-wrap:has(.shy[data-proj="Hanaji"]){--ly:76%}
+.shy-wrap .shy[data-proj="Shyatin"]{rotate:0deg; animation:bob 8s ease-in-out -3s infinite; transition:scale .9s cubic-bezier(.22,.8,.2,1), rotate 1s cubic-bezier(.22,.8,.2,1); will-change:rotate,scale,translate}
+@media (hover:hover) and (pointer:fine){.shy-wrap:hover .shy[data-proj="Shyatin"]{scale:1.03; rotate:-4deg}}
+@media (prefers-reduced-motion:reduce){.shy-wrap .shy[data-proj="Shyatin"]{animation:none}}
 .shy-wrap .hn-bk{display:block; position:relative; z-index:1; isolation:isolate; width:min(calc(var(--ph)*.7),88%); margin-inline:auto; rotate:0deg; animation:bob 8s ease-in-out infinite; transition:scale .9s cubic-bezier(.22,.8,.2,1), rotate 1s cubic-bezier(.22,.8,.2,1); will-change:rotate,scale}
 .shy-wrap .hn-bk .shy{width:100%; display:block; z-index:1}
 @media (hover:hover) and (pointer:fine) and (min-width:901px){.shy-wrap:has(.hn-bk) .bx-t{right:auto; left:calc(50% - var(--ph)*.556); text-align:left; top:calc(var(--ly,82%) + 38px)}}
