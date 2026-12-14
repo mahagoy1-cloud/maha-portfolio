@@ -553,7 +553,9 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
 .hc .dr+.dr{animation-delay:-1.1s}
 @keyframes hcd{0%{transform:scaleY(.1); opacity:1}65%{transform:scaleY(1); opacity:1}100%{transform:scaleY(1); opacity:0}}
 .hc .up{animation:hcu 3.2s ease-in-out infinite}
-@keyframes hcu{0%,38%{translate:0 0}44%{translate:0 calc(var(--d)*.93px)}48%{translate:0 calc(var(--d)*.93px)}56%{translate:0 0}70%{translate:0 0}74%{translate:0 calc(var(--d)*.45px)}80%{translate:0 calc(var(--d)*.45px)}86%,100%{translate:0 0}}
+.hc .lo{animation:hcw2 3.2s ease-in-out infinite}
+@keyframes hcu{0%,38%{translate:0 0}44%,48%{translate:0 calc(var(--d)*.56px)}56%{translate:0 0}70%{translate:0 0}74%,80%{translate:0 calc(var(--d)*.3px)}86%,100%{translate:0 0}}
+@keyframes hcw2{0%,38%{translate:0 0}44%,48%{translate:0 -20px}56%{translate:0 0}70%{translate:0 0}74%,80%{translate:0 -9px}86%,100%{translate:0 0}}
 .hc-t{transform-box:fill-box; transform-origin:50% 50%; animation:hcw .5s steps(1,end) infinite}
 .hc .t2{animation-delay:-.17s}.hc .t3{animation-delay:-.33s}.hc .t4{animation-delay:-.08s}
 @keyframes hct{0%,100%{translate:0 0}50%{translate:0 -4px}}
