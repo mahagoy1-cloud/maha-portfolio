@@ -540,9 +540,9 @@ body[data-page="home"]{--bg:#FFFFFF}
 @media (max-width:700px){.sy-end>img{width:min(54%,220px)}}
 /* ---------- Hanaji ---------- */
 body[data-page="hanaji"]{--bg:#FFFFFF}
-.wrap.sy>.hn-hb{border-radius:clamp(14px,2.4vw,32px); background:#F4F2EB; display:flex; flex-direction:column; align-items:center; text-align:center; padding:clamp(56px,9vw,130px) 16px clamp(44px,7vw,100px); margin-top:clamp(0px,1vw,12px)}
+.wrap.sy>.hn-hb{border-radius:clamp(14px,2.4vw,32px); background:#fff; display:flex; flex-direction:column; align-items:center; text-align:center; padding:clamp(48px,7vw,96px) 16px clamp(40px,6vw,84px); margin-top:clamp(0px,1vw,12px)}
 /* Hanaji animated logo */
-.hn-hb .hn-logo{position:relative; width:clamp(240px,36vw,500px); aspect-ratio:1600/452; margin:0 0 clamp(22px,3vw,40px)}
+.hn-hb .hn-logo{position:relative; width:clamp(170px,19vw,270px); aspect-ratio:1600/452; margin:0 0 clamp(20px,2.4vw,32px)}
 .hn-logo i{position:absolute; background:center/100% 100% no-repeat; transform-origin:50% 100%}
 .hn-logo .m{left:0.875%; top:3.097%; width:21.625%; height:85.619%; background-image:url(img/h-l-m.webp)}
 .hn-logo .l1{left:28.562%; top:18.363%; width:12.438%; height:55.088%; background-image:url(img/h-l-l1.webp)}
@@ -552,11 +552,9 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
 .hn-logo .l5{left:82.312%; top:18.363%; width:9.938%; height:55.973%; background-image:url(img/h-l-l5.webp)}
 .hn-logo .l6{left:93.500%; top:18.363%; width:5.688%; height:55.088%; background-image:url(img/h-l-l6.webp)}
 .hn-logo .k{left:81.000%; top:77.876%; width:17.312%; height:19.469%; background-image:url(img/h-l-k.webp)}
-.hn-logo .m{transform-origin:50% 90%; animation:hnm 3.2s ease-in-out infinite}
-.hn-logo .l1,.hn-logo .l2,.hn-logo .l3,.hn-logo .l4,.hn-logo .l5,.hn-logo .l6{animation:hnl 2.6s ease-in-out infinite}
-.hn-logo .l2{animation-delay:.14s}.hn-logo .l3{animation-delay:.28s}.hn-logo .l4{animation-delay:.42s}.hn-logo .l5{animation-delay:.56s}.hn-logo .l6{animation-delay:.7s}
-.hn-logo .k{transform-origin:50% 0; animation:hnk 3.6s ease-in-out infinite}
-@keyframes hnm{0%,100%{translate:0 0; rotate:0deg}30%{translate:0 -3%; rotate:-5deg}65%{translate:0 -1%; rotate:4deg}}
+.hn-logo .m{transform-origin:50% 90%; animation:hnm 2.8s ease-in-out infinite}
+
+@keyframes hnm{0%,100%{translate:0 0; rotate:0deg}50%{translate:0 -5%; rotate:-4deg}}
 @keyframes hnl{0%,55%,100%{translate:0 0; scale:1 1}22%{translate:0 -7%; scale:1.02 1.03}38%{translate:0 0; scale:1.03 .96}}
 @keyframes hnk{0%,100%{rotate:-1.6deg}50%{rotate:1.6deg}}
 @media (hover:hover) and (pointer:fine){.hn-hb:hover .hn-logo i{animation-duration:1.3s}}
