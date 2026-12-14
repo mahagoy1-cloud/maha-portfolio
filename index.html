@@ -92,7 +92,7 @@ body[data-page="project"] .dock{--dk-bg:#2a2930; --dk-ink:#fff; --dk-on:#45444d;
 .dk-pill a:active,.dk-pill button:active{scale:.96}
 .dk-pill a[aria-current="page"],.dock.open #dkContact{background:var(--dk-on)}
 .dk-cards{display:grid; gap:8px; justify-self:end; width:max-content; max-width:100%; pointer-events:none}
-.dk-card{display:grid; gap:2px; justify-items:start; padding:16px 22px 18px; border-radius:24px; background:var(--dk-bg); color:var(--dk-ink); box-shadow:0 10px 34px rgba(0,0,0,.14); opacity:0; visibility:hidden; translate:0 14px; scale:.96; transform-origin:bottom right; transition:opacity .3s, translate .5s var(--ease), scale .5s var(--ease), visibility 0s .5s}
+.dk-card{display:grid; gap:2px; justify-items:start; padding:16px 22px 18px; border-radius:24px; background:var(--dk-bg); color:var(--dk-ink); box-shadow:0 10px 34px rgba(0,0,0,.14); opacity:0; visibility:hidden; translate:0 20px; scale:.96; transform-origin:bottom right; transition:opacity .3s, translate .5s var(--ease), scale .5s var(--ease), visibility 0s .5s}
 .dock.open .dk-cards{pointer-events:auto}
 .dock.open .dk-card{opacity:1; visibility:visible; translate:0 0; scale:1; transition:opacity .35s calc(var(--k,0)*70ms), translate .6s var(--ease) calc(var(--k,0)*70ms), scale .6s var(--ease) calc(var(--k,0)*70ms), visibility 0s}
 .dk-card small{font-size:13px; color:var(--dk-mu); margin-bottom:4px}
@@ -414,7 +414,7 @@ body.menu-open .burger i:nth-child(2){top:23.2px; transform:rotate(-45deg)}
 .menu .mc .cb{font-size:15px; padding:0; min-height:44px; display:inline-flex; align-items:center}
 body.menu-open .menu{opacity:1; visibility:visible; transition:opacity .4s, visibility 0s}
 body.menu-open{overflow:hidden}
-.menu .m,.menu .mc{opacity:0; translate:0 14px; transition:opacity .5s, translate .7s var(--ease)}
+.menu .m,.menu .mc{opacity:0; translate:0 20px; transition:opacity .5s, translate .7s var(--ease)}
 body.menu-open .menu .m,body.menu-open .menu .mc{opacity:1; translate:0 0; transition-delay:calc(var(--k,0)*70ms + 120ms)}
 body.menu-open .menu a.m[aria-current="page"]{opacity:.45}
 
@@ -543,7 +543,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
 .wrap.sy>.hn-hb{border-radius:clamp(14px,2.4vw,32px); background:#fff; display:flex; flex-direction:column; align-items:center; text-align:center; padding:clamp(48px,7vw,96px) 16px clamp(40px,6vw,84px); margin-top:clamp(0px,1vw,12px)}
 /* Hanaji hero (inline SVG) */
 .hn-hb .hn-hero{display:block; width:min(100%,clamp(300px,50vw,700px)); height:auto; margin:0 auto clamp(18px,2.6vw,34px); overflow:visible}
-.hc .r1{fill:#fe0000}.hc .r2{fill:#f20000}.hc .sk{fill:#f7caca}.hc .sk2{fill:#f9c0c0}.hc .pk{fill:#fe9fa7}.hc .gr{fill:#d0d0d0}
+.hc .r1{fill:#fe0000}.hc .r2{fill:#f20000}.hc .sk{fill:#f7caca}.hc .sk2{fill:#f9c0c0}.hc .pk{fill:#fe9fa7}.hc .bag{fill:#fe9fa7; opacity:.75}.hc .gr{fill:#d0d0d0}
 .hc-grid{fill:none; stroke:#000; stroke-width:2; opacity:.12}
 .hc-torso{animation:hct 4s ease-in-out infinite}
 .hc-head{transform-origin:590px 450px; animation:hch 4s ease-in-out infinite alternate}
@@ -554,8 +554,8 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
 @keyframes hcd{0%{transform:scaleY(.1); opacity:1}65%{transform:scaleY(1); opacity:1}100%{transform:scaleY(1); opacity:0}}
 .hc .up{animation:hcu 3.2s linear infinite}
 .hc .lo{animation:hcw2 3.2s linear infinite}
-@keyframes hcu{0%,36%{translate:0 0; animation-timing-function:cubic-bezier(.45,0,.25,1)}46%,50%{translate:0 25px; animation-timing-function:cubic-bezier(.45,0,.25,1)}62%,72%{translate:0 0; animation-timing-function:cubic-bezier(.45,0,.25,1)}80%,84%{translate:0 14px; animation-timing-function:cubic-bezier(.45,0,.25,1)}94%,100%{translate:0 0}}
-@keyframes hcw2{0%,36%{translate:0 0; animation-timing-function:cubic-bezier(.45,0,.25,1)}46%,50%{translate:0 -23.5px; animation-timing-function:cubic-bezier(.45,0,.25,1)}62%,72%{translate:0 0; animation-timing-function:cubic-bezier(.45,0,.25,1)}80%,84%{translate:0 -13px; animation-timing-function:cubic-bezier(.45,0,.25,1)}94%,100%{translate:0 0}}
+@keyframes hcu{0%,36%{translate:0 0; animation-timing-function:cubic-bezier(.45,0,.25,1)}46%,50%{translate:0 31px; animation-timing-function:cubic-bezier(.45,0,.25,1)}62%,72%{translate:0 0; animation-timing-function:cubic-bezier(.45,0,.25,1)}80%,84%{translate:0 20px; animation-timing-function:cubic-bezier(.45,0,.25,1)}94%,100%{translate:0 0}}
+@keyframes hcw2{0%,36%{translate:0 0; animation-timing-function:cubic-bezier(.45,0,.25,1)}46%,50%{translate:0 -29.5px; animation-timing-function:cubic-bezier(.45,0,.25,1)}62%,72%{translate:0 0; animation-timing-function:cubic-bezier(.45,0,.25,1)}80%,84%{translate:0 -19px; animation-timing-function:cubic-bezier(.45,0,.25,1)}94%,100%{translate:0 0}}
 #hcM2 .up,#hcM2 .lo{animation-delay:.07s}
 .hc-t{transform-box:fill-box; transform-origin:50% 50%; animation:hcw .5s steps(1,end) infinite}
 .hc .t2{animation-delay:-.17s}.hc .t3{animation-delay:-.33s}.hc .t4{animation-delay:-.08s}
@@ -1001,7 +1001,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
     <div class="hn-hb" data-reveal>
       <h1 class="vh">Hanaji</h1>
       <svg class="hn-hero hc" viewBox="0 0 1166.53 1139.9" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hanaji character: a boy with a nosebleed standing in front of Japanese lettering">
-<defs><mask id="hcM2" maskUnits="userSpaceOnUse" x="580" y="318" width="120" height="84"><rect x="580" y="318" width="120" height="84" fill="#fff"/><rect class="up" transform="rotate(-5 640 324)" x="570" y="264" width="140" height="60" fill="#000"/><rect class="lo" transform="rotate(-5 640 374.5)" x="570" y="374.5" width="140" height="60" fill="#000"/></mask><mask id="hcM" maskUnits="userSpaceOnUse" x="490" y="310" width="110" height="84"><rect x="490" y="310" width="110" height="84" fill="#fff"/><rect class="up" transform="rotate(5 545 323)" x="480" y="263" width="130" height="60" fill="#000"/><rect class="lo" transform="rotate(5 545 372.5)" x="480" y="372.5" width="130" height="60" fill="#000"/></mask><clipPath id="hcA">
+<defs><mask id="hcM2" maskUnits="userSpaceOnUse" x="580" y="310" width="120" height="100"><rect x="580" y="310" width="120" height="100" fill="#fff"/><rect class="up" transform="rotate(-10 640 318)" x="570" y="258" width="140" height="60" fill="#000"/><rect class="lo" transform="rotate(-10 640 380.5)" x="570" y="380.5" width="140" height="60" fill="#000"/></mask><mask id="hcM" maskUnits="userSpaceOnUse" x="490" y="304" width="110" height="100"><rect x="490" y="304" width="110" height="100" fill="#fff"/><rect class="up" transform="rotate(10 545 317)" x="480" y="257" width="130" height="60" fill="#000"/><rect class="lo" transform="rotate(10 545 378.5)" x="480" y="378.5" width="130" height="60" fill="#000"/></mask><clipPath id="hcA">
       <path  d="M391.84,700.93c3.2-2.16,6.78-3.76,9.82-6.15-2.88-3.28-5.99-7.36-3.63-11.77.75-1.41,2-2.5,3.42-3.24,4.3-2.22,9-1.5,13.55-2.03,5.44-.63,10.64-3.12,14.55-6.95,1.22-1.2,2.44-2.59,4.11-2.94,1.74-.37,3.48.49,5.07,1.28,12.52,6.15,26.56,9.17,40.5,8.75,2.15-.06,3.81,1.88,3.33,3.98-2.03,8.8-3.82,28.32-4.42,31.05-1.91,8.78-6.85,24.69-18.63,23.27-2.9-.35-5.57-1.87-7.48-4.09-3.53-4.08-4.59-9.29-5.5-14.39-.22-1.21-.63-2.66-1.82-2.97-.97-.25-1.91.41-2.69,1.04-5.82,4.66-11.65,9.33-17.47,13.99-3.54,2.83-7.43,5.8-11.96,5.9-4.63.1-9.1-3.26-10.29-7.73-.33-1.26-.31-3.66-.24-5.27.04-.87-.67-1.58-1.54-1.56-1.7.05-4.28.11-5.39.03-4.63-.35-9.41-3.34-10.26-7.91-.81-4.36,2.1-8.61,5.62-11.3.45-.35.91-.67,1.38-.99Z"/>
     </clipPath>
 <clipPath id="hcB">
@@ -1031,7 +1031,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
         <path class="sk2" d="M692.34,395.58c-.1-.19-.18-.4-.22-.61-.19-.88.17-1.77.55-2.58,2.3-4.99,5.34-9.6,8-14.4,8.26-14.88,12.82-31.45,16.14-48.05.83-4.14,1.58-8.29,2.29-12.44.42-2.42.3-8.92,2.42-10.35s8.82-.28,11.32-.02c3.92.41,7.82,1.33,11.29,3.26,5.13,2.85,8.93,7.68,11.57,12.92,4.95,9.83,6.12,21.36,4.09,32.18-2.03,10.82-7.15,20.93-14,29.55-6.31,7.94-14.4,14.86-24.11,17.78-9.71,2.92-21.19,1.22-28.35-5.96-.38-.38-.75-.79-1-1.26Z"/>
         <path class="r1" d="M452.87,206.18c-3.73,4.22-7.31,8.57-10.71,13.06-.95,1.25-2.92.32-2.56-1.2v-.05c.62-2.53,1.33-5.03,2.15-7.5,1.57-4.75,3.53-9.37,5.85-13.81,11.95-22.94,33.51-39.71,56.25-51.13,18.84-9.47,54.72-26.32,74.69-12.76,2.25,1.53,4.75,3.53,7.38,2.8,1.61-.45,2.75-1.82,3.85-3.08,7.61-8.68,18.12-14.77,29.41-17.16,1.7-.36,2.89,1.63,1.76,2.95l-3.04,3.54c-.59.69-.1,1.75.8,1.75,51.94.14,97.64,41.81,127.09,80.99,1.35,1.8.06,4.37-2.18,4.41-2.81.06-5.63-.11-8.41-.52-2.33-.34-4.03,2.12-2.85,4.15,6.65,11.49,16.44,23.65,15.07,37.66-1.92,19.76-21.79,32.66-23.6,52.73-.21,2.34-.18,4.84-1.42,6.84-1.05,1.7-2.87,2.78-4.71,3.56-9.07,3.82-19.72,1.59-28.37-3.11-13.85-7.54-23.72-20.76-31.46-34.5-6.95-12.34-13.13-24.61-20.54-36.66-1-1.63-2.06-1.69-2.69.11-1.7,4.85-4.74,9.04-8.66,12.25-4.71,3.86-12.64,4.32-16.52-.03-.54-.61-1.64-1.65-.89-1.97,5.48-2.31,11.47-5.33,12.08-12.3.35-3.92-.36-7.66-3.06-10.53-6.04-6.45-14.83-7.63-23.16-8.64-3.21-.39-6.53,1.65-9.75,1.57-2.9-.07-5.79.34-8.66.75-3.71.53-6.85-1.93-10.07-.07-21.28,12.36-33.51,35.76-42.13,58.81-3.43,9.16-6.67,18.81-13.56,25.75-7.74,7.81-19.9,12.29-30.8,12.16-2.16-.03-4.46-.28-6.14-1.65-2.06-1.68-2.6-4.54-3.42-7.07-3.1-9.59-11.47-16.34-19.15-22.87-7.68-6.53-15.53-14.25-16.88-24.24-1.82-13.48,8.36-26.72,14.39-38.12,3.87-7.32,7.75-14.65,11.62-21.97.47-.89-.71-1.73-1.4-1-1.91,2-3.78,4.04-5.61,6.11Z"/>
         <path class="sk" d="M624.29,435.09c-28.74,6.13-59.73,2.12-85.46-12.18-37.55-20.87-62.86-63.41-63.09-106.37,11.2.27,22.92-3.25,31.36-10.62,13.75-12.01,17.29-31.51,25.53-47.76,14.97-29.48,39.84-53.43,75.58-38.57,8.23,3.42,15.35,11.33,12.74,19.86-1.61,5.27-6.87,8.41-11.7,11.05,3.76,4.79,11.61,4.32,16.48.65,4.86-3.67,7.47-9.53,9.88-15.12,8.24,11.05,13.86,23.78,20.29,35.97,6.43,12.19,13.97,24.22,24.95,32.55,10.98,8.33,26.24,12.85,39.03,7.73,1.64,42.93-21.51,85.47-58.12,107.95-11.53,7.08-24.26,12.04-37.47,14.85Z"/>
-        <path class="r1" mask="url(#hcM)" d="M549.1,327.66c8.87-.31,32.48,1.79,29.02,14.9-3.73,14.14-17.38,25.05-31.99,25.56-12.23.43-24.29-6.44-30.65-16.8-7.28-11.86-.65-17.42,10.96-21.67,6.73-2.46,13.65-2.05,22.66-1.98Z"/>
+        <path class="bag" d="M518,373Q546,395 574,373Q546,387 518,373Z" transform="rotate(8 546 380)"/><path class="bag" d="M611,376Q640,398 669,376Q640,390 611,376Z" transform="rotate(-8 640 383)"/><path class="r1" mask="url(#hcM)" d="M549.1,327.66c8.87-.31,32.48,1.79,29.02,14.9-3.73,14.14-17.38,25.05-31.99,25.56-12.23.43-24.29-6.44-30.65-16.8-7.28-11.86-.65-17.42,10.96-21.67,6.73-2.46,13.65-2.05,22.66-1.98Z"/>
         <path class="r1" mask="url(#hcM2)" d="M639.56,369.92c-9.63-.27-19.17-4.91-24.76-12.76-3.48-4.88-8.52-12.84-7.2-19.14.98-4.66,7.22-5.45,11.12-6.51,15.87-4.29,32.73-3.22,47.89,3.15,8.11,3.41,8.09,11.35,3.82,18.07-5.88,9.26-15.94,15.94-26.85,17.04-1.33.13-2.67.18-4.01.14Z"/>
       </g>
 <g class="hc-drips"><line class="dr" x1="584.1" y1="379.65" x2="584.1" y2="429.82"/><line class="dr" x1="600.1" y1="379.65" x2="600.1" y2="400.91"/></g></g>
