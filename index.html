@@ -1351,18 +1351,19 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
     });
     function run(){
       if (started) return; started = true;
-      var vis = parts.filter(function(p){ return getComputedStyle(p.vis).display !== 'none'; })[0] || parts[0];
+      var done = 0;
       parts.forEach(function(p){ p.t.textContent = ''; });
-      if (!vis) { hint.classList.add('typed'); return; }
-      if (rm){ vis.t.textContent = vis.full; hint.classList.add('typed'); return; }
-      setTimeout(function(){
-        var k = 0; vis.t.classList.add('typing');
-        (function step(){
-          vis.t.textContent = vis.full.slice(0, ++k);
-          if (k < vis.full.length) setTimeout(step, 30 + Math.random() * 35);
-          else { vis.t.classList.remove('typing'); hint.classList.add('typed'); }
-        })();
-      }, 900);
+      if (rm){ parts.forEach(function(p){ p.t.textContent = p.full; }); hint.classList.add('typed'); return; }
+      parts.forEach(function(p){
+        setTimeout(function(){
+          var k = 0; p.t.classList.add('typing');
+          (function step(){
+            p.t.textContent = p.full.slice(0, ++k);
+            if (k < p.full.length) setTimeout(step, 30 + Math.random() * 35);
+            else { p.t.classList.remove('typing'); if (++done === parts.length) hint.classList.add('typed'); }
+          })();
+        }, 900);
+      });
     }
     parts.forEach(function(p){ p.t.textContent = ''; });
     if (head.classList.contains('in')) run();
