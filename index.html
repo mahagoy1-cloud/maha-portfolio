@@ -742,6 +742,11 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
 .soon-wrap:hover img{scale:1.08; rotate:-4deg; filter:blur(2.5px)}
 .soon-wrap:hover .soon-pill{scale:1.08}
 }
+.soon-pill{display:inline-flex; align-items:center; gap:8px}
+.soon-dot{position:relative; width:7px; height:7px; border-radius:50%; background:#F5C400; flex:none}
+.soon-dot::after{content:''; position:absolute; inset:0; border-radius:50%; background:#F5C400; animation:sdp 1.6s ease-out infinite}
+@keyframes sdp{from{scale:1; opacity:.7}to{scale:2.6; opacity:0}}
+@media (prefers-reduced-motion:reduce){.soon-dot::after{animation:none}}
 .styles{padding-top:calc(var(--G)*1.7)}
 /* project name only under each project image, at every size */
 .stage .tag,.work2 .tag{display:inline-flex!important}
@@ -872,7 +877,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
     <span class="tag" data-reveal><i></i>Hanaji</span>
   </div>
   <div class="soon" aria-label="New project, coming soon">
-    <div class="soon-wrap"><img src="img/cats.webp" width="1564" height="1106" alt="" aria-hidden="true" loading="lazy" decoding="async"><span class="soon-pill">Coming soon</span></div>
+    <div class="soon-wrap"><img src="img/cats.webp" width="1564" height="1106" alt="" aria-hidden="true" loading="lazy" decoding="async"><span class="soon-pill"><i class="soon-dot" aria-hidden="true"></i>Coming soon</span></div>
   </div>
   <div class="wrap">
 
