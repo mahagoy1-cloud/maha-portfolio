@@ -1378,7 +1378,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
       cx.fillStyle = '#000';
       var R2 = Math.pow(Math.max(W, H) * .32, 2);
       for (var y = 0; y < rows; y++){
-        var wob = Math.sin(y * .09 + time * 3.1) * k * 1.6;
+        var wob = 0;
         for (var x = 0; x < cols; x++){
           var L = lum[y * cols + x]; if (L < .04) continue;
           var px = x * STEP, py = y * STEP, dx = px - mx, dy = py - my, near = Math.exp(-(dx*dx + dy*dy) / R2);
@@ -1387,14 +1387,6 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
             var pull = near * k * 6, r = .45 + Math.random() * (.6 + near * 1.1) * k;
             cx.fillRect(px + wob - dx * pull / 120 + (Math.random() - .5) * 2 * k, py - dy * pull / 120 + (Math.random() - .5) * 2 * k, r * 2, r * 2);
           }
-        }
-      }
-      if (k > .3 && Math.random() < .035) glitch = 6 + Math.random() * 10;
-      if (glitch > 0){
-        glitch--;
-        for (var n = 0; n < 3; n++){
-          var sy = Math.random() * H, sh = 4 + Math.random() * 22, sx = (Math.random() - .5) * 40 * k;
-          cx.drawImage(cv, 0, sy * dpr, cv.width, sh * dpr, sx, sy, W, sh);
         }
       }
       if (target || k > .01) raf = requestAnimationFrame(frame); else { raf = 0; fig.classList.remove('on'); }
