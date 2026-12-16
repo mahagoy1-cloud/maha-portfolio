@@ -264,6 +264,7 @@ img.ldd{animation:ldin .9s cubic-bezier(.22,.8,.2,1) both}
 @media (prefers-reduced-motion:reduce){img.ldg{animation:none}img.ldd{animation:none}}
 
 .pt-fx{position:relative; overflow:hidden}
+.pt-fx,.pt-fx img{-webkit-touch-callout:none; -webkit-user-select:none; user-select:none; -webkit-user-drag:none; -webkit-tap-highlight-color:transparent}
 .pt-fx canvas{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:0; transition:opacity .35s ease}
 .pt-fx.on canvas{opacity:1}
 
@@ -1463,12 +1464,24 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
     function start(){ target = 1; fig.classList.add('on'); if (!raf) raf = requestAnimationFrame(frame); }
     function stop(){ target = 0; mx = my = -999; }
     function pos(e){ var r = fig.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }
-    fig.addEventListener('pointerenter', function(e){ pos(e); start(); });
-    fig.addEventListener('pointermove', pos);
-    fig.addEventListener('pointerleave', stop);
-    fig.addEventListener('pointerdown', function(e){ pos(e); start(); });
-    fig.addEventListener('pointerup', function(e){ if (e.pointerType !== 'mouse') stop(); });
-    fig.addEventListener('pointercancel', stop);
+    fig.addEventListener('pointerenter', function(e){ if (e.pointerType === 'mouse'){ pos(e); start(); } });
+    fig.addEventListener('pointermove', function(e){ if (e.pointerType === 'mouse') pos(e); });
+    fig.addEventListener('pointerleave', function(e){ if (e.pointerType === 'mouse') stop(); });
+    fig.addEventListener('contextmenu', function(e){ e.preventDefault(); });
+    /* touch: press and hold, then drag the finger to move the dots (page scroll is held while active) */
+    var hold = 0, live = false, sx = 0, sy = 0;
+    function tpos(t){ var r = fig.getBoundingClientRect(); mx = t.clientX - r.left; my = t.clientY - r.top; }
+    fig.addEventListener('touchstart', function(e){
+      var t = e.touches[0]; sx = t.clientX; sy = t.clientY; tpos(t);
+      clearTimeout(hold); hold = setTimeout(function(){ live = true; start(); }, 180);
+    }, {passive:true});
+    fig.addEventListener('touchmove', function(e){
+      var t = e.touches[0];
+      if (live){ e.preventDefault(); tpos(t); return; }
+      if (Math.abs(t.clientX - sx) + Math.abs(t.clientY - sy) > 10) clearTimeout(hold);
+    }, {passive:false});
+    function tend(){ clearTimeout(hold); if (live){ live = false; stop(); } }
+    fig.addEventListener('touchend', tend); fig.addEventListener('touchcancel', tend);
     addEventListener('resize', function(){ lum = null; });
   })();
 
