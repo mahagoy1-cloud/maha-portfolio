@@ -1488,8 +1488,8 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
     }, {passive:true});
     var t = 0; setInterval(function(){
       if (!end.classList.contains('lurk') || matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-      t++; look([-50, 0, 50, 20, -30][t % 5], [0, 25, -20, 30, 10][t % 5]);
-    }, 1800);
+      t++; look([-40, 0, 40, 0][t % 4], 0);
+    }, 3600);
   })();
 
 
