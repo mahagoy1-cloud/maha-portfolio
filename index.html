@@ -83,6 +83,8 @@ a,button,[data-go],[data-proj]{touch-action:manipulation; -webkit-tap-highlight-
 dd:has(>.rl-f){display:block!important}
 .rl-f{display:inline!important}
 .ai-wa::after{display:none}
+.dk-wa::after{display:none}
+@media (hover:hover) and (pointer:fine){.dk-wa:hover .ai-u::after{transform:scaleX(1)}}
 .ai-u{position:relative; display:inline-block}
 .ai-u::after{content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px; background:currentColor; transform:scaleX(0); transform-origin:left; transition:transform .4s var(--ease)}
 @media (hover:hover) and (pointer:fine){.ai-wa:hover .ai-u::after{transform:scaleX(1)}}
@@ -900,7 +902,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
 <nav class="dock" id="dock" aria-label="Main">
   <div class="dk-cards" id="dkc">
     <div class="dk-card" style="--k:1"><small>Salam!</small>
-      <a class="dk-v" href="https://wa.me/966536184216" target="_blank" rel="noopener" tabindex="-1">WhatsApp <em class="rec">Fastest reply</em></a>
+      <a class="dk-v dk-wa" href="https://wa.me/966536184216" target="_blank" rel="noopener" tabindex="-1"><span class="ai-u">WhatsApp</span> <em class="rec">Fastest reply</em></a>
       <button class="dk-v" type="button" data-copy="mahagoy1@gmail.com" data-ok="Email copied" tabindex="-1">mahagoy1@gmail.com</button>
       <button class="dk-v" type="button" data-copy="+966536184216" data-ok="Phone copied" tabindex="-1">+966 53 618 4216</button>
     </div>
