@@ -1264,7 +1264,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
   cells('gSk', sk);
   var rail = D.getElementById('rail'), rh = '', alts = ['Chibi style','Illustration style','Rubber hose style','Cartoon style','Sketchy style','Anime style','Cyberpunk style','Old Japanese style','Cartoon network style'], rot = [-6,5,-4,7,-5,4,-7,6,-3];
   var nm = [['Chibi','1980s'],['Illustration','1920s'],['Rubber hose','1930s'],['Cartoon','2000s'],['Sketchy','0000s'],['Anime','1956s'],['Cyberpunk','1980s'],['Old Japanese','1760s'],['Cartoon Network','1992s']];
-  alts.forEach(function(t, i){ rh += '<figure class="fig" role="listitem" style="--i:' + i + ';--r:' + rot[i] + 'deg"><img src="img/face' + (i + 1) + '.webp" width="584" height="464" alt="" decoding="async"><figcaption><b>' + nm[i][0] + '</b><span>' + nm[i][1] + '</span></figcaption></figure>'; });
+  alts.forEach(function(t, i){ rh += '<figure class="fig" role="listitem" style="--i:' + i + ';--r:' + rot[i] + 'deg"><img src="img/face' + (i + 1) + '.webp" width="584" height="464" alt="" decoding="async"><figcaption><b>' + nm[i][0] + '</b></figcaption></figure>'; });
   rail.innerHTML = rh;
   var figs = rail.querySelectorAll('.fig'), cnt = D.getElementById('stC');
   var stHead = D.querySelector('.st-h');
