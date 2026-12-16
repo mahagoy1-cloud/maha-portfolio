@@ -727,9 +727,8 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
 .shy-wrap:has(.shy[data-proj="Shyatin"]){--wx:min(calc(var(--ph)*1.12),100%); margin-block:calc(var(--wx)*-.086) calc(var(--wx)*-.063)}
 .shy-wrap:has(.shy[data-proj="Hanaji"]){height:auto!important}
 .styles{padding-top:calc(var(--G)*1.7)}
-/* no visible captions under the project images (kept for screen readers) */
-.stage .tag,.work2 .tag{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
-.stage,.work2{position:relative}
+/* project name only under each project image, at every size */
+.stage .tag,.work2 .tag{display:inline-flex!important}
 /* Art styles heading: smooth masked slide-up, straight letters */
 .st-h .ch{animation:none!important; opacity:1!important; rotate:none!important; scale:none!important; translate:none!important; transition:none!important}
 .st-h .st-t .m{overflow:hidden; padding:0 .09em .16em .03em; margin-bottom:-.16em}
@@ -841,15 +840,15 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
     <div class="stage"><a class="hero-link" href="#project" data-go="project" id="heroLink" data-proj="TRY" data-cat="Event app · UI/UX — Open project →" aria-label="TRY, event booking app. Open project">
       <span class="bx" aria-hidden="true"><i></i><i></i><i></i><i></i><em>Event App</em></span><span class="bx-t" aria-hidden="true">TRY-APP<small>UI/UX</small></span><img class="pk tkt" src="img/n-h-ticket.webp" width="502" height="584" alt="" aria-hidden="true"><img class="pk pot" src="img/n-h-pot.webp" width="576" height="567" alt="" aria-hidden="true">
       <img class="phone" src="img/home-phone.webp" width="1000" height="1740" alt="TRY app home screen on an iPhone, tilted" fetchpriority="high">
-    </a><span class="tag" data-reveal style="--d:6"><i></i>TRY — UI/UX</span></div>
+    </a><span class="tag" data-reveal style="--d:6"><i></i>TRY</span></div>
   </div>
   <div class="work2">
     <div class="shy-wrap"><img class="shy" data-proj="Shyatin" data-cat="Web Design" data-scrub src="img/s-merch-cut.webp" width="1800" height="1600" alt="White Shyatin t-shirt with the Shyatin logo" loading="lazy" decoding="async"><span class="bx" aria-hidden="true"><em>Web Design</em></span><span class="bx-t" aria-hidden="true">SHYATIN<small>Brand &amp; Web</small></span></div>
-    <span class="tag" data-reveal><i></i>Shyatin — Web Design</span>
+    <span class="tag" data-reveal><i></i>Shyatin</span>
   </div>
   <div class="work2" data-go="hanaji">
     <div class="shy-wrap"><span class="hn-bk"><img class="hn-poster" src="img/h-poster.webp" width="1087" height="1533" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="shy" data-proj="Hanaji" data-cat="Branding · Packaging" data-scrub src="img/h-book.webp" width="1400" height="1400" alt="Hanaji hardcover book with a folded leaflet on top" loading="lazy" decoding="async"></span><span class="bx" aria-hidden="true"><em>Branding · Packaging</em></span><span class="bx-t" aria-hidden="true">HANAJI<small>Logo Design</small></span></div>
-    <span class="tag" data-reveal><i></i>Hanaji — Branding &amp; Packaging</span>
+    <span class="tag" data-reveal><i></i>Hanaji</span>
   </div>
   <div class="wrap">
 
