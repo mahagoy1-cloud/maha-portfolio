@@ -570,7 +570,8 @@ body[data-page="home"]{--bg:#FFFFFF}
 .sy-end.lurk .sy-eyes .th{animation:syin 2.6s 3.1s cubic-bezier(.55,0,.75,1) forwards}
 @keyframes syin{0%{opacity:0}100%{opacity:1}}
 
-.sy-eyes{mix-blend-mode:screen}
+.sy-mk{transform:translateZ(0); backface-visibility:hidden}
+.sy-eyes .ey b{-webkit-mask:radial-gradient(circle,#000 52%,transparent 70%); mask:radial-gradient(circle,#000 52%,transparent 70%)}
 .sy-eyes .ey{width:12.5%!important; aspect-ratio:1!important}
 .sy-eyes .ey.l{left:33.2%; top:45.3%}
 .sy-eyes .ey.r{left:68.2%; top:45.5%}
