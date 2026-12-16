@@ -547,10 +547,10 @@ body[data-page="home"]{--bg:#FFFFFF}
 .sy-mk>img{width:100%; height:auto; display:block}
 /* eyes watching from inside the mask */
 .sy-eyes{position:absolute; inset:0; pointer-events:none; -webkit-mask:url(img/s-mask-eyes.png) 0 0/100% 100% no-repeat; mask:url(img/s-mask-eyes.png) 0 0/100% 100% no-repeat; opacity:0}
-.sy-eyes .ey{position:absolute; width:11%; aspect-ratio:1; translate:-50% -50%; animation:syb 5.2s infinite}
+.sy-eyes .ey{position:absolute; width:11%; aspect-ratio:1; translate:-50% -50%}
 .sy-eyes .ey.l{left:31.5%; top:45.6%}
-.sy-eyes .ey.r{left:69.6%; top:45.9%; animation-delay:.06s}
-.sy-eyes .ey b{position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 50% 50%, #fff6e8 0 16%, rgba(255,214,170,.85) 26%, rgba(190,40,20,.35) 48%, transparent 70%); translate:var(--ex,0) var(--ey,0); transition:translate .9s cubic-bezier(.2,.7,.2,1)}
+.sy-eyes .ey.r{left:69.6%; top:45.9%}
+.sy-eyes .ey b{position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 50% 50%, #fff 0 16%, rgba(255,255,255,.8) 26%, rgba(255,255,255,.25) 46%, transparent 70%); translate:var(--ex,0) var(--ey,0); transition:translate .9s cubic-bezier(.2,.7,.2,1)}
 .sy-end.lurk .sy-eyes{animation:syin 9s 1.1s infinite}
 @keyframes syin{0%{opacity:0}6%{opacity:.5}7%{opacity:.1}9%{opacity:.85}11%{opacity:.4}14%,78%{opacity:.78}86%,100%{opacity:0}}
 @keyframes syb{0%,44%,50%,92%,100%{scale:1 1}47%,95%{scale:1 .06}}
