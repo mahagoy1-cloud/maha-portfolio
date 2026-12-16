@@ -747,6 +747,9 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
 .soon-dot::after{content:''; position:absolute; inset:0; border-radius:50%; background:#F5C400; animation:sdp 1.6s ease-out infinite}
 @keyframes sdp{from{scale:1; opacity:.7}to{scale:2.6; opacity:0}}
 @media (prefers-reduced-motion:reduce){.soon-dot::after{animation:none}}
+.soon-pill{background:rgba(255,255,255,.9); color:#000; border-color:rgba(0,0,0,.08); box-shadow:0 8px 28px rgba(0,0,0,.18)}
+.soon-dot,.soon-dot::after{background:#F2B705}
+.soon-dot{box-shadow:0 0 0 1px rgba(0,0,0,.25)}
 .styles{padding-top:calc(var(--G)*1.7)}
 /* project name only under each project image, at every size */
 .stage .tag,.work2 .tag{display:inline-flex!important}
