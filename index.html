@@ -1503,6 +1503,9 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
     });
   })();
 
+  /* ---- refresh always starts at the top ---- */
+  try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch(e){}
+  scrollTo(0, 0); addEventListener('pageshow', function(){ scrollTo(0, 0); });
   /* ---- routing with a blur-focus page change ---- */
   function name(){ var h = (location.hash || '').replace('#',''); return pages[h] ? h : 'home'; }
   function show(n, first){
