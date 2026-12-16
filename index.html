@@ -80,6 +80,10 @@ a,button,[data-go],[data-proj]{touch-action:manipulation; -webkit-tap-highlight-
 .ai-v{font-size:15px; text-align:left; text-decoration:none; position:relative; padding:2px 0; overflow-wrap:anywhere}
 .ai-v::after{content:""; position:absolute; left:0; right:0; bottom:1px; height:1px; background:currentColor; transform:scaleX(0); transform-origin:left; transition:transform .4s var(--ease)}
 @media (hover:hover) and (pointer:fine){.ai-v:hover::after{transform:scaleX(1)}}
+.ai-wa::after{display:none}
+.ai-u{position:relative; display:inline-block}
+.ai-u::after{content:""; position:absolute; left:0; right:0; bottom:-1px; height:1px; background:currentColor; transform:scaleX(0); transform-origin:left; transition:transform .4s var(--ease)}
+@media (hover:hover) and (pointer:fine){.ai-wa:hover .ai-u::after{transform:scaleX(1)}}
 @media (max-width:520px){.ainfo{grid-template-columns:1fr}}
 @media (min-width:821px){.intro-in figure{position:relative; min-height:100%}.intro-in figure img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:50% 18%}}
 /* ---------- dock (bottom pill + contact cards) ---------- */
@@ -961,7 +965,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
             <dl class="ainfo">
               <div><dt>Role</dt><dd>Graphic designer &amp; digital artist</dd></div>
               <div><dt>Location</dt><dd>Riyadh, Saudi Arabia</dd></div>
-              <div><dt>Say hi</dt><dd><a class="ai-v" href="https://wa.me/966536184216" target="_blank" rel="noopener">WhatsApp <em class="rec">Fastest reply</em></a><button class="ai-v" type="button" data-copy="mahagoy1@gmail.com" data-ok="Email copied">mahagoy1@gmail.com</button><button class="ai-v" type="button" data-copy="+966536184216" data-ok="Phone copied">+966 53 618 4216</button></dd></div>
+              <div><dt>Say hi</dt><dd><a class="ai-v ai-wa" href="https://wa.me/966536184216" target="_blank" rel="noopener"><span class="ai-u">WhatsApp</span> <em class="rec">Fastest reply</em></a><button class="ai-v" type="button" data-copy="mahagoy1@gmail.com" data-ok="Email copied">mahagoy1@gmail.com</button><button class="ai-v" type="button" data-copy="+966536184216" data-ok="Phone copied">+966 53 618 4216</button></dd></div>
               <div><dt>Follow me</dt><dd><a class="ai-v" href="https://instagram.com/gd.maha" target="_blank" rel="noopener">Instagram</a><a class="ai-v" href="https://www.linkedin.com/in/maha-alrasheed-9890b1207/" target="_blank" rel="noopener">LinkedIn</a></dd></div>
             </dl>
           </div>
