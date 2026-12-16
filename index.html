@@ -256,6 +256,10 @@ h1{font-size:clamp(34px,4vw,56px)}
 .yn-t{position:absolute; left:0; top:0; right:0}
 .yn-t.typing::after{content:''; display:inline-block; width:1px; height:1em; margin-left:2px; vertical-align:-.12em; background:currentColor; animation:ynb .7s steps(1) infinite}
 @keyframes ynb{50%{opacity:0}}
+.pt-fx{position:relative; overflow:hidden}
+.pt-fx canvas{position:absolute; inset:0; width:100%; height:100%; pointer-events:none; opacity:0; transition:opacity .35s ease}
+.pt-fx.on canvas{opacity:1}
+
 .meta4 dd{margin:0; font-size:clamp(14px,1.3vw,18px); overflow-wrap:anywhere}
 .what .jar{height:clamp(44px,5vw,64px); width:auto; margin:0 auto 18px}
 .panel{border-radius:clamp(18px,3vw,40px); overflow:hidden; color:#111; --muted:#6A6A70; --line:#D4D3CE}
@@ -879,7 +883,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
     <div class="frame">
       <div class="intro" data-reveal>
         <div class="intro-in">
-          <figure><img src="img/about-portrait.webp" width="1174" height="1454" alt="Portrait of Maha in a hijab and horned hood, halftone style"></figure>
+          <figure class="pt-fx"><img src="img/about-portrait.webp" width="1174" height="1454" alt="Portrait of Maha in a hijab and horned hood, halftone style"></figure>
           <div class="intro-txt">
             <h1>The human<br>behind it</h1>
             <p>Maha Alrasheed, a graphic designer and digital artist working across branding and UI/UX design. I enjoy turning ideas into visuals that feel thoughtful, simple, and a little unexpected.</p>
@@ -1341,6 +1345,71 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
       }, delay);
     });
   }
+
+
+  /* ---- About portrait: halftone dots multiply and crawl on hover ---- */
+  (function(){
+    var fig = D.querySelector('.pt-fx'); if (!fig) return;
+    if (matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+    var img = fig.querySelector('img'), cv = D.createElement('canvas'), cx = cv.getContext('2d');
+    fig.appendChild(cv);
+    var W, H, dpr, lum, cols, rows, STEP = 3, k = 0, target = 0, raf = 0, mx = -999, my = -999, t0 = 0, glitch = 0;
+    function setup(){
+      var r = fig.getBoundingClientRect(); if (!r.width || !img.naturalWidth) return false;
+      dpr = Math.min(devicePixelRatio || 1, 2); W = r.width; H = r.height;
+      cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+      var iw = img.naturalWidth, ih = img.naturalHeight, sc = Math.max(W / iw, H / ih), dw = iw * sc, dh = ih * sc;
+      var op = getComputedStyle(img).objectPosition.split(' '), ox = (W - dw) * (parseFloat(op[0]) / 100 || .5), oy = (H - dh) * (parseFloat(op[1]) / 100 || 0);
+      cols = Math.ceil(W / STEP); rows = Math.ceil(H / STEP);
+      var o = D.createElement('canvas'); o.width = cols; o.height = rows; var oc = o.getContext('2d');
+      oc.drawImage(img, ox / STEP, oy / STEP, dw / STEP, dh / STEP);
+      var d = oc.getImageData(0, 0, cols, rows).data; lum = new Float32Array(cols * rows);
+      for (var i = 0; i < lum.length; i++) lum[i] = 1 - (d[i*4] * .3 + d[i*4+1] * .59 + d[i*4+2] * .11) / 255;
+      fig._geo = [ox, oy, dw, dh];
+      return true;
+    }
+    function frame(t){
+      k += (target - k) * (target ? .035 : .09);
+      if (!lum && !setup()) { raf = 0; return; }
+      var g = fig._geo, time = t / 1000;
+      cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      cx.fillStyle = '#fff'; cx.fillRect(0, 0, W, H);
+      cx.drawImage(img, g[0], g[1], g[2], g[3]);
+      cx.fillStyle = '#000';
+      var R2 = Math.pow(Math.max(W, H) * .32, 2);
+      for (var y = 0; y < rows; y++){
+        var wob = Math.sin(y * .09 + time * 3.1) * k * 1.6;
+        for (var x = 0; x < cols; x++){
+          var L = lum[y * cols + x]; if (L < .04) continue;
+          var px = x * STEP, py = y * STEP, dx = px - mx, dy = py - my, near = Math.exp(-(dx*dx + dy*dy) / R2);
+          var p = k * (L * .55 + near * L * 1.1) * (.55 + .45 * Math.sin(x * 12.9898 + y * 78.233 + time * 9));
+          if (Math.random() < p){
+            var pull = near * k * 6, r = .45 + Math.random() * (.6 + near * 1.1) * k;
+            cx.fillRect(px + wob - dx * pull / 120 + (Math.random() - .5) * 2 * k, py - dy * pull / 120 + (Math.random() - .5) * 2 * k, r * 2, r * 2);
+          }
+        }
+      }
+      if (k > .3 && Math.random() < .035) glitch = 6 + Math.random() * 10;
+      if (glitch > 0){
+        glitch--;
+        for (var n = 0; n < 3; n++){
+          var sy = Math.random() * H, sh = 4 + Math.random() * 22, sx = (Math.random() - .5) * 40 * k;
+          cx.drawImage(cv, 0, sy * dpr, cv.width, sh * dpr, sx, sy, W, sh);
+        }
+      }
+      if (target || k > .01) raf = requestAnimationFrame(frame); else { raf = 0; fig.classList.remove('on'); }
+    }
+    function start(){ target = 1; fig.classList.add('on'); if (!raf) raf = requestAnimationFrame(frame); }
+    function stop(){ target = 0; mx = my = -999; }
+    function pos(e){ var r = fig.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; }
+    fig.addEventListener('pointerenter', function(e){ pos(e); start(); });
+    fig.addEventListener('pointermove', pos);
+    fig.addEventListener('pointerleave', stop);
+    fig.addEventListener('pointerdown', function(e){ pos(e); start(); });
+    fig.addEventListener('pointerup', function(e){ if (e.pointerType !== 'mouse') stop(); });
+    fig.addEventListener('pointercancel', stop);
+    addEventListener('resize', function(){ lum = null; });
+  })();
 
   /* ---- routing with a blur-focus page change ---- */
   function name(){ var h = (location.hash || '').replace('#',''); return pages[h] ? h : 'home'; }
