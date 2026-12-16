@@ -504,6 +504,12 @@ body[data-page="home"]{--bg:#FFFFFF}
 .sy-lineup{border-radius:clamp(14px,2.4vw,32px); aspect-ratio:2400/850; background:rgb(13,13,13)}
 .wrap.sy>.sy-shelf{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(4px,1.2vw,18px); width:min(100%,880px); margin-inline:auto; margin-top:clamp(8px,2vw,28px)}
 .sy-shelf img{display:block; width:100%; height:auto}
+/* books slide in from the side, one after another */
+.wrap.sy>.sy-shelf[data-reveal]{opacity:1; translate:none; overflow-x:clip}
+.sy-shelf img{opacity:0; translate:-70px 0; transition:opacity .7s ease, translate 1s cubic-bezier(.22,.8,.2,1)}
+.sy-shelf img:nth-child(2){transition-delay:.15s}.sy-shelf img:nth-child(3){transition-delay:.3s}.sy-shelf img:nth-child(4){transition-delay:.45s}
+.sy-shelf.in img{opacity:1; translate:0 0}
+@media (prefers-reduced-motion:reduce){.sy-shelf img{opacity:1; translate:none; transition:none}}
 @media (max-width:700px){.wrap.sy>.sy-shelf{grid-template-columns:repeat(2,minmax(0,1fr)); width:min(100%,420px)}}
 /* hero: artwork as background, white text on top (as in Figma) */
 .wrap.sy>.sy-hb{position:relative; border-radius:clamp(14px,2.4vw,32px); overflow:hidden; margin-top:clamp(0px,1vw,12px); background:#fff; isolation:isolate}
