@@ -553,6 +553,18 @@ body[data-page="home"]{--bg:#FFFFFF}
 .sy-eyes .ey b{position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 50% 50%, #fff 0 24%, rgba(255,255,255,.55) 30%, rgba(255,255,255,.12) 42%, transparent 56%); translate:var(--ex,0) var(--ey,0); transition:translate .9s cubic-bezier(.2,.7,.2,1)}
 .sy-end.lurk .sy-eyes{animation:syin 9s 1.1s infinite}
 @keyframes syin{0%{opacity:0}6%{opacity:.5}7%{opacity:.1}9%{opacity:.85}11%{opacity:.4}14%,78%{opacity:1}86%,100%{opacity:0}}
+
+.sy-eyes{mix-blend-mode:screen}
+.sy-eyes .ey{width:22%!important; aspect-ratio:18/13!important}
+.sy-eyes .ey.l{left:31.5%; top:45.4%}
+.sy-eyes .ey.r{left:69.9%; top:45.6%}
+.sy-eyes .ey b{border-radius:0!important; background:#000 center/100% 100% no-repeat}
+.sy-eyes .ey.l b{background-image:url(img/s-eye-l.webp)}
+.sy-eyes .ey.r b{background-image:url(img/s-eye-r.webp)}
+.sy-eyes .th{position:absolute; left:51.6%; top:61.2%; width:21%; aspect-ratio:195/96; translate:-50% -50%}
+.sy-eyes .th b{position:absolute; inset:0; background:#000 url(img/s-teeth.webp) center/100% 100% no-repeat; animation:syth 3.4s ease-in-out infinite}
+@keyframes syth{0%,100%{translate:0 0}50%{translate:0 1.5%}}
+@media (prefers-reduced-motion:reduce){.sy-eyes .th b{animation:none}}
 @keyframes syb{0%,44%,50%,92%,100%{scale:1 1}47%,95%{scale:1 .06}}
 @media (prefers-reduced-motion:reduce){.sy-end.lurk .sy-eyes{animation:none; opacity:.85}.sy-eyes .ey{animation:none}}
 .sy-end .sy-endh,.hn-end .sy-endh{font-family:'Poppins',system-ui,sans-serif; font-weight:600; font-size:clamp(26px,3.4vw,44px); line-height:1.15; letter-spacing:.01em; text-transform:none; margin:clamp(14px,2vw,26px) 0 0; color:#0d0d0e; text-wrap:balance}
@@ -1059,7 +1071,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
     <figure class="sy-books" data-reveal><img class="bk-d" src="img/s-books.webp" width="2400" height="1500" alt="Sebahin hardcover with eucalyptus and petals beside two open books: the Demonologist spread and an Arabic book" loading="lazy" decoding="async"><div class="bk-m"><img src="img/s-bk-a.webp" width="1154" height="1330" alt="Demonologist spread and an Arabic book, open" loading="lazy" decoding="async"><img src="img/s-bk-b.webp" width="1164" height="1000" alt="Sebahin hardcover with eucalyptus and petals" loading="lazy" decoding="async"></div></figure>
     <div class="sy-shelf" data-reveal><img src="img/s-shelf1.webp" width="900" height="1246" alt="Demonologist book cover" loading="lazy" decoding="async"><img src="img/s-shelf2.webp" width="900" height="1246" alt="Demon Days book cover" loading="lazy" decoding="async"><img src="img/s-shelf3.webp" width="900" height="1246" alt="Devil's Cheer book cover" loading="lazy" decoding="async"><img src="img/s-shelf4.webp" width="900" height="1246" alt="Devils Tryna Pull Me Off book cover" loading="lazy" decoding="async"></div>
     <section class="sy-end" data-reveal>
-      <div class="sy-mk"><img src="img/s-mask-ai.webp" width="900" height="1810" alt="Distressed black Shyatin mask with two horns on top and the Shyatin tag" loading="lazy" decoding="async"><div class="sy-eyes" aria-hidden="true"><i class="ey l"><b></b></i><i class="ey r"><b></b></i></div></div>
+      <div class="sy-mk"><img src="img/s-mask-ai.webp" width="900" height="1810" alt="Distressed black Shyatin mask with two horns on top and the Shyatin tag" loading="lazy" decoding="async"><div class="sy-eyes" aria-hidden="true"><i class="ey l"><b style="background-image:url(img/s-eye-l.webp)"></b></i><i class="ey r"><b style="background-image:url(img/s-eye-r.webp)"></b></i><i class="th"><b></b></i></div></div>
       <h2 class="sy-endh">Made for those<br>who love the dark.</h2>
       <p class="sy-ends">Books &middot; Merch &middot; Objects</p>
     </section>
@@ -1455,11 +1467,11 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
       if (!end.classList.contains('lurk')) return;
       var r = mk.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height * .46;
       var dx = (e.clientX - cx) / (innerWidth / 2), dy = (e.clientY - cy) / (innerHeight / 2);
-      look(Math.max(-1, Math.min(1, dx)) * 60, Math.max(-1, Math.min(1, dy)) * 22);
+      look(Math.max(-1, Math.min(1, dx)) * 9, Math.max(-1, Math.min(1, dy)) * 7);
     }, {passive:true});
     var t = 0; setInterval(function(){
       if (!end.classList.contains('lurk') || matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-      t++; look([-55, 0, 50, 20, -30][t % 5], [0, 10, -5, 15, 5][t % 5]);
+      t++; look([-8, 0, 8, 3, -5][t % 5], [0, 4, -3, 5, 2][t % 5]);
     }, 1800);
   })();
 
