@@ -260,7 +260,7 @@ h1{font-size:clamp(34px,4vw,56px)}
 img.ldg{background:linear-gradient(100deg,#efefef 30%,#f8f8f8 50%,#efefef 70%) 0 0/250% 100%; animation:ldsh 1.3s linear infinite; color:transparent}
 img.ldd{animation:ldin .9s cubic-bezier(.22,.8,.2,1) both}
 @keyframes ldsh{from{background-position:100% 0}to{background-position:-150% 0}}
-@keyframes ldin{from{opacity:0; filter:blur(8px)}to{opacity:1; filter:none}}
+@keyframes ldin{from{opacity:0}to{opacity:1}}
 @media (prefers-reduced-motion:reduce){img.ldg{animation:none}img.ldd{animation:none}}
 
 .pt-fx{position:relative; overflow:hidden}
@@ -1068,7 +1068,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
     </dl>
     
     <div class="sy-hb" data-reveal>
-      <figure class="sy-fig sy-hero"><img src="img/s-hero.webp" width="2400" height="1680" alt="Dark painted illustration of a horned demon with spread wings" decoding="async"></figure>
+      <figure class="sy-fig sy-hero"><img src="img/s-hero.webp" srcset="img/s-hero-m.webp 1200w, img/s-hero.webp 2400w" sizes="(max-width:820px) 100vw, 1100px" width="2400" height="1680" alt="Dark painted illustration of a horned demon with spread wings" decoding="async"></figure>
       <div class="sy-top">
       <div class="sy-dm" role="img" aria-label="Shyatin logo: three dancing demons"><i class="d1"></i><i class="d2"></i><i class="d3"></i></div>
       <h1 class="sy-w">Shyatin.</h1>
@@ -1076,16 +1076,16 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
       <ul class="sy-pills" aria-label="Scope"><li>Branding</li><li>Web Design</li><li>Merch</li></ul>
       </div>
     </div>
-    <figure class="sy-fig sy-model" data-reveal><img src="img/s-model.webp" width="2199" height="1536" alt="Black Shyatin hoodie with the logo and the slogan on the pocket" loading="lazy" decoding="async"></figure>
-    <figure class="sy-fig sy-lineup" data-reveal><img src="img/s-lineup.webp" width="2400" height="850" alt="Shyatin merch line-up: hoodie, t-shirt and sweater" loading="lazy" decoding="async"></figure>
-    <figure class="sy-fig sy-imac" data-reveal><img src="img/s-imac2.webp" width="2400" height="1968" alt="Shyatin store home page on a desktop monitor" loading="lazy" decoding="async"></figure>
-    <figure class="sy-fig sy-boxes" data-reveal><img src="img/s-boxes.webp" width="2468" height="1729" alt="Shyatin packaging: black and white boxes, a card and a booklet" loading="lazy" decoding="async"></figure>
+    <figure class="sy-fig sy-model" data-reveal><img src="img/s-model.webp" srcset="img/s-model-m.webp 1200w, img/s-model.webp 2199w" sizes="(max-width:820px) 100vw, 1100px" width="2199" height="1536" alt="Black Shyatin hoodie with the logo and the slogan on the pocket" loading="lazy" decoding="async"></figure>
+    <figure class="sy-fig sy-lineup" data-reveal><img src="img/s-lineup.webp" srcset="img/s-lineup-m.webp 1200w, img/s-lineup.webp 2400w" sizes="(max-width:820px) 100vw, 1100px" width="2400" height="850" alt="Shyatin merch line-up: hoodie, t-shirt and sweater" loading="lazy" decoding="async"></figure>
+    <figure class="sy-fig sy-imac" data-reveal><img src="img/s-imac2.webp" srcset="img/s-imac2-m.webp 1200w, img/s-imac2.webp 2400w" sizes="(max-width:820px) 100vw, 1100px" width="2400" height="1968" alt="Shyatin store home page on a desktop monitor" loading="lazy" decoding="async"></figure>
+    <figure class="sy-fig sy-boxes" data-reveal><img src="img/s-boxes.webp" srcset="img/s-boxes-m.webp 1200w, img/s-boxes.webp 2468w" sizes="(max-width:820px) 100vw, 1100px" width="2468" height="1729" alt="Shyatin packaging: black and white boxes, a card and a booklet" loading="lazy" decoding="async"></figure>
     <div class="sy-web" data-reveal>
       <div><div class="sy-bw" role="img" aria-label="Studio Collection page of the Shyatin website, scrolling"><div class="sy-bar"><b></b><b></b><b></b><span>shyatin.store/studio</span></div><div class="sy-view"><img src="img/s-studio.webp" width="1143" height="1670" alt="" loading="lazy" decoding="async"></div></div></div>
       <div><div class="sy-bw" role="img" aria-label="Publishing page of the Shyatin website, scrolling"><div class="sy-bar"><b></b><b></b><b></b><span>shyatin.store/publishing</span></div><div class="sy-view" style="--sd:-5s"><img src="img/s-publishing.webp" width="1143" height="1480" alt="" loading="lazy" decoding="async" style="--sd:-5s"></div></div></div>
     </div>
 
-    <figure class="sy-books" data-reveal><img class="bk-d" src="img/s-books.webp" width="2400" height="1500" alt="Sebahin hardcover with eucalyptus and petals beside two open books: the Demonologist spread and an Arabic book" loading="lazy" decoding="async"><div class="bk-m"><img src="img/s-bk-a.webp" width="1154" height="1330" alt="Demonologist spread and an Arabic book, open" loading="lazy" decoding="async"><img src="img/s-bk-b.webp" width="1164" height="1000" alt="Sebahin hardcover with eucalyptus and petals" loading="lazy" decoding="async"></div></figure>
+    <figure class="sy-books" data-reveal><img class="bk-d" src="img/s-books.webp" srcset="img/s-books-m.webp 1200w, img/s-books.webp 2400w" sizes="(max-width:820px) 100vw, 1100px" width="2400" height="1500" alt="Sebahin hardcover with eucalyptus and petals beside two open books: the Demonologist spread and an Arabic book" loading="lazy" decoding="async"><div class="bk-m"><img src="img/s-bk-a.webp" width="1154" height="1330" alt="Demonologist spread and an Arabic book, open" loading="lazy" decoding="async"><img src="img/s-bk-b.webp" width="1164" height="1000" alt="Sebahin hardcover with eucalyptus and petals" loading="lazy" decoding="async"></div></figure>
     <div class="sy-shelf" data-reveal><img src="img/s-shelf1.webp" width="900" height="1246" alt="Demonologist book cover" loading="lazy" decoding="async"><img src="img/s-shelf2.webp" width="900" height="1246" alt="Demon Days book cover" loading="lazy" decoding="async"><img src="img/s-shelf3.webp" width="900" height="1246" alt="Devil's Cheer book cover" loading="lazy" decoding="async"><img src="img/s-shelf4.webp" width="900" height="1246" alt="Devils Tryna Pull Me Off book cover" loading="lazy" decoding="async"></div>
     <section class="sy-end" data-reveal>
       <div class="sy-mk"><img src="img/s-mask-ai12.webp" width="900" height="1810" alt="Distressed black Shyatin mask with two horns on top and the Shyatin tag" loading="lazy" decoding="async"><div class="sy-eyes" aria-hidden="true"><i class="ey l"><b></b></i><i class="ey r"><b></b></i></div></div>
