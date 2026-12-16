@@ -726,7 +726,10 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
 .work2{padding-block:var(--G) 0}
 .shy-wrap:has(.shy[data-proj="Shyatin"]){--wx:min(calc(var(--ph)*1.12),100%); margin-block:calc(var(--wx)*-.086) calc(var(--wx)*-.063)}
 .shy-wrap:has(.shy[data-proj="Hanaji"]){height:auto!important}
-.styles{padding-top:var(--G)}
+.styles{padding-top:calc(var(--G)*1.7)}
+/* no visible captions under the project images (kept for screen readers) */
+.stage .tag,.work2 .tag{position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap}
+.stage,.work2{position:relative}
 /* Art styles heading: smooth masked slide-up, straight letters */
 .st-h .ch{animation:none!important; opacity:1!important; rotate:none!important; scale:none!important; translate:none!important; transition:none!important}
 .st-h .st-t .m{overflow:hidden; padding:0 .09em .16em .03em; margin-bottom:-.16em}
