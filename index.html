@@ -547,12 +547,12 @@ body[data-page="home"]{--bg:#FFFFFF}
 .sy-mk>img{width:100%; height:auto; display:block}
 /* eyes watching from inside the mask */
 .sy-eyes{position:absolute; inset:0; pointer-events:none; -webkit-mask:url(img/s-mask-eyes.png) 0 0/100% 100% no-repeat; mask:url(img/s-mask-eyes.png) 0 0/100% 100% no-repeat; opacity:0}
-.sy-eyes .ey{position:absolute; width:11%; aspect-ratio:1; translate:-50% -50%}
+.sy-eyes .ey{position:absolute; width:7%; aspect-ratio:1; translate:-50% -50%}
 .sy-eyes .ey.l{left:31.5%; top:45.6%}
 .sy-eyes .ey.r{left:69.6%; top:45.9%}
-.sy-eyes .ey b{position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 50% 50%, #fff 0 16%, rgba(255,255,255,.8) 26%, rgba(255,255,255,.25) 46%, transparent 70%); translate:var(--ex,0) var(--ey,0); transition:translate .9s cubic-bezier(.2,.7,.2,1)}
+.sy-eyes .ey b{position:absolute; inset:0; border-radius:50%; background:radial-gradient(circle at 50% 50%, #fff 0 24%, rgba(255,255,255,.55) 30%, rgba(255,255,255,.12) 42%, transparent 56%); translate:var(--ex,0) var(--ey,0); transition:translate .9s cubic-bezier(.2,.7,.2,1)}
 .sy-end.lurk .sy-eyes{animation:syin 9s 1.1s infinite}
-@keyframes syin{0%{opacity:0}6%{opacity:.5}7%{opacity:.1}9%{opacity:.85}11%{opacity:.4}14%,78%{opacity:.78}86%,100%{opacity:0}}
+@keyframes syin{0%{opacity:0}6%{opacity:.5}7%{opacity:.1}9%{opacity:.85}11%{opacity:.4}14%,78%{opacity:1}86%,100%{opacity:0}}
 @keyframes syb{0%,44%,50%,92%,100%{scale:1 1}47%,95%{scale:1 .06}}
 @media (prefers-reduced-motion:reduce){.sy-end.lurk .sy-eyes{animation:none; opacity:.85}.sy-eyes .ey{animation:none}}
 .sy-end .sy-endh,.hn-end .sy-endh{font-family:'Poppins',system-ui,sans-serif; font-weight:600; font-size:clamp(26px,3.4vw,44px); line-height:1.15; letter-spacing:.01em; text-transform:none; margin:clamp(14px,2vw,26px) 0 0; color:#0d0d0e; text-wrap:balance}
