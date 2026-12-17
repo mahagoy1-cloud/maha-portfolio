@@ -303,7 +303,8 @@ img.ldd{animation:ldin .9s cubic-bezier(.22,.8,.2,1) both}
 .ld .ph{position:relative; display:grid; grid-template-columns:1fr 1fr; gap:clamp(8px,2vw,28px); align-items:start}
 .ld .ph img{width:100%}
 .ld .ph img+img{margin-top:clamp(36px,8vw,110px)}
-.gm{display:grid; grid-template-columns:1.05fr 1fr; align-items:stretch}
+.gm{display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:stretch}
+.gm .pin{min-width:0}
 .gm .tk{width:min(100%,336px); margin-top:clamp(20px,2.6vw,34px)}
 .gm .jr{width:min(100%,360px); margin-top:clamp(8px,1.6vw,24px)}
 .gm .jr{transform-origin:50% 100%; opacity:0; translate:0 18px; scale:.9; transition:opacity .7s var(--ease) .25s, translate .9s cubic-bezier(.34,1.56,.64,1) .25s, scale .9s cubic-bezier(.34,1.56,.64,1) .25s}
