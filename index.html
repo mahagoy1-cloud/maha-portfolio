@@ -677,7 +677,9 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
 @media (hover:hover) and (pointer:fine){.shy-wrap:hover .hn-leaf{transform:rotateY(0deg)}}
 @media (hover:none),(pointer:coarse){.hn-leaf{transform:none}}
 .hn-leaf img{position:absolute; inset:0; width:100%; height:100%; display:block; backface-visibility:hidden; -webkit-backface-visibility:hidden}
-.hn-leaf .lf-out{transform:rotateY(180deg)}
+.hn-cv{position:absolute; z-index:3; left:19.2857%; top:22.857%; width:22.143%; height:auto; transform-origin:1.9% 50%; backface-visibility:hidden; -webkit-backface-visibility:hidden; transition:transform 1s cubic-bezier(.22,.8,.2,1); pointer-events:none}
+@media (hover:hover) and (pointer:fine){.shy-wrap:hover .hn-cv{transform:rotateY(-180deg)}}
+@media (hover:none),(pointer:coarse){.hn-cv{display:none}}
 .hn-poster{position:absolute; z-index:0; left:72%; top:-3%; width:50%; height:auto; pointer-events:none; transform:translate(-56%,12%); transition:transform 1.2s cubic-bezier(.22,.8,.2,1); will-change:transform}
 @media (hover:hover) and (pointer:fine){.shy-wrap:hover .hn-bk{scale:1.03; rotate:-4deg}.shy-wrap:hover .hn-poster{transform:none}}
 @media (prefers-reduced-motion:reduce){.shy-wrap .hn-bk{animation:none}}
@@ -945,7 +947,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
     <span class="tag" data-reveal><i></i>Shyatin</span>
   </div>
   <div class="work2" data-go="hanaji">
-    <div class="shy-wrap"><span class="hn-bk"><img class="hn-poster" src="img/h-poster.webp" width="1087" height="1533" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="shy" data-proj="Hanaji" data-cat="Merch · Branding" data-scrub src="img/h-book2.webp" width="1400" height="1400" alt="Hanaji hardcover book with a folded leaflet on top" loading="lazy" decoding="async"><span class="hn-leaf" aria-hidden="true"><img class="lf-in" src="img/h-leafL.webp" width="276" height="396" alt="" loading="lazy" decoding="async"><img class="lf-out" src="img/h-leafC.webp" width="276" height="396" alt="" loading="lazy" decoding="async"></span></span><span class="bx" aria-hidden="true"><em>Merch · Branding</em></span><span class="bx-t" aria-hidden="true">HANAJI<small>Logo Design</small></span></div>
+    <div class="shy-wrap"><span class="hn-bk"><img class="hn-poster" src="img/h-poster.webp" width="1087" height="1533" alt="" aria-hidden="true" loading="lazy" decoding="async"><img class="shy" data-proj="Hanaji" data-cat="Merch · Branding" data-scrub src="img/h-book2.webp" width="1400" height="1400" alt="Hanaji hardcover book with a folded leaflet on top" loading="lazy" decoding="async"><span class="hn-leaf" aria-hidden="true"><img class="lf-in" src="img/h-leafL.webp" width="276" height="396" alt="" loading="lazy" decoding="async"></span><img class="hn-cv" src="img/h-leafC.webp" width="310" height="430" alt="" aria-hidden="true" loading="lazy" decoding="async"></span><span class="bx" aria-hidden="true"><em>Merch · Branding</em></span><span class="bx-t" aria-hidden="true">HANAJI<small>Logo Design</small></span></div>
     <span class="tag" data-reveal><i></i>Hanaji</span>
   </div>
   <div class="soon" aria-label="New project, coming soon">
