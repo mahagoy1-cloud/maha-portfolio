@@ -458,9 +458,9 @@ body.menu-open .menu a.m[aria-current="page"]{opacity:.45}
 .scrib{position:absolute; left:0; bottom:-.06em; width:100%; height:.2em; overflow:visible; pointer-events:none}
 .scrib path{fill:none; stroke:currentColor; stroke-width:3; stroke-linecap:round; vector-effect:non-scaling-stroke; stroke-dasharray:1; stroke-dashoffset:1; transition:stroke-dashoffset 1.3s var(--ease) .75s}
 .st-h.in .scrib path{stroke-dashoffset:0}
-.st-badge{display:table; margin:0 auto clamp(12px,1.6vw,20px); padding:5px 10px; border:1px solid currentColor; border-radius:4px; font-family:var(--mono); font-size:clamp(10px,.9vw,12px); letter-spacing:.1em; text-transform:uppercase; color:var(--ink); opacity:0; translate:0 8px; transition:opacity .7s var(--ease), translate .7s var(--ease)}
-.st-h.in .st-badge{opacity:.75; translate:0 0}
-@media (prefers-reduced-motion:reduce){.st-badge{opacity:.75; translate:none; transition:none}}
+.st-hm{font-family:var(--mono); font-weight:400; font-size:clamp(10px,1vw,13px); letter-spacing:.06em; text-transform:uppercase; color:var(--muted); position:absolute; left:100%; top:.42em; margin-left:clamp(5px,.7vw,10px); line-height:1; white-space:nowrap; opacity:0; transition:opacity .6s .9s}
+.st-h.in .st-hm{opacity:1}
+@media (max-width:560px){.st-hm{display:none}}
 .st-hint{margin:0; display:flex; align-items:center; gap:clamp(10px,1.4vw,18px); flex-wrap:wrap; font-family:var(--mono); font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
 .st-hint .ht{display:none}
 .st-hint .arw{display:inline-block; font-style:normal; animation:arwgo 1.3s cubic-bezier(.45,0,.25,1) infinite}
@@ -950,9 +950,8 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
 
     <section class="styles" aria-labelledby="stH">
       <div class="st-h st-below">
-        <p class="st-badge">Human-made art</p>
         <h2 class="st-t" id="stH">
-          <span class="ln"><sup class="st-c" id="stC" aria-hidden="true">09</sup> <span class="m"><span class="w" style="--k:0">Art</span></span> <span class="m"><span class="w" style="--k:1">styles</span></span></span>
+          <span class="ln"><sup class="st-c" id="stC" aria-hidden="true">09</sup> <span class="m"><span class="w" style="--k:0">Art</span></span> <span class="m"><span class="w" style="--k:1">styles</span></span><sup class="st-hm">Human-made art</sup></span>
           <span class="ln l2"><span class="m"><span class="w" style="--k:2">I can draw</span></span></span>
         </h2>
       </div>
