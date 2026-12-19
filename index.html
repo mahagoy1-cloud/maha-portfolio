@@ -830,6 +830,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
 .rail{position:relative; display:flex; align-items:flex-end; gap:clamp(4px,.8vw,12px); min-height:clamp(200px,21vw,310px); padding-bottom:14px}
 .fig{flex:1 1 0; min-width:0; margin:0; opacity:0; transition:flex-grow .45s var(--ease)}
 .rail.dock-js .fig{transition:none}
+@media (min-width:821px){.rail{margin-top:calc(-1*clamp(20px,6vw - 40px,70px))}}
 .fig img{backface-visibility:hidden}
 .rail.in .fig{animation:drop .95s cubic-bezier(.34,1.56,.64,1) both; animation-delay:calc(var(--i)*85ms + 200ms)}
 @keyframes drop{from{opacity:0; translate:0 -140px; rotate:var(--r,5deg)}to{opacity:1}}
