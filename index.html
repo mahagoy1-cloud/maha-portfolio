@@ -798,6 +798,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
 .veil::before{content:""; position:absolute; left:50%; top:calc(50% + clamp(120px,13vw,170px)); width:clamp(180px,24vw,340px); height:2px; translate:-50% 0; background:var(--vink); transform:scaleX(0); transform-origin:left center; will-change:transform}
 .veil.cover::before{animation:vload2 1.1s .1s cubic-bezier(.65,0,.25,1) both}
 .veil.leave::before{transform:scaleX(1)}
+.veil.idle{display:none}
 @keyframes vload2{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (min-width:901px){.st-t{font-size:clamp(48px,5.4vw,80px)}}
 .st-t .st-c{display:block; position:absolute; right:100%; top:.42em; margin:0 clamp(5px,.7vw,10px) 0 0; font-family:var(--mono); font-weight:400; font-size:clamp(12px,1.2vw,15px); line-height:1; letter-spacing:0; vertical-align:top; color:var(--muted)}
@@ -1360,7 +1361,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
   });
 })();
 </script>
-<div class="veil" id="veil" aria-hidden="true"><video id="loader" muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture tabindex="-1"><source src="loader.mp4" type="video/mp4"><source src="loader.webm" type="video/webm"></video></div>
+<div class="veil idle" id="veil" aria-hidden="true"><video id="loader" muted loop playsinline webkit-playsinline preload="auto" disablepictureinpicture tabindex="-1"><source src="loader.mp4" type="video/mp4"><source src="loader.webm" type="video/webm"></video></div>
 <div class="hov" id="hov" aria-hidden="true"><b></b><span></span></div>
 <div class="toast" id="toast" role="status" aria-live="polite">Copied</div>
 
@@ -1582,7 +1583,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
     var nx = pages[n], tone = n;
     function swap(){
       if (cur) { cur.classList.remove('active','leaving'); }
-      nx.classList.add('active'); cur = nx; D.body.dataset.page = n;
+      nx.classList.add('active'); cur = nx; D.body.dataset.page = n; tint();
       D.querySelectorAll('.dk-pill a[data-go]').forEach(function(a){ if (a.dataset.go === (n === 'project' || n === 'shyatin' || n === 'hanaji' ? 'home' : n)) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
       D.title = (n === 'home' ? 'Maha Portfolio Site' : n === 'about' ? 'About · Maha' : n === 'shyatin' ? 'Shyatin · Maha' : n === 'hanaji' ? 'Hanaji · Maha' : 'TRY · Maha');
       scrollTo(0, 0);
@@ -1604,11 +1605,17 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
       if (done) return; done = true;
       swap();
       requestAnimationFrame(function(){ requestAnimationFrame(function(){ v.classList.remove('cover'); v.classList.add('leave'); }); });
-      setTimeout(function(){ v.className = 'veil'; busy = false; if (pend){ pend = false; show(name()); } }, 960);
+      setTimeout(function(){ v.className = 'veil idle'; busy = false; if (pend){ pend = false; show(name()); } }, 960);
     }
     /* keep the curtain down until the next page's pictures are decoded (min 1.15s, max 3s) */
     ready.then(function(){ setTimeout(go, Math.max(0, 1150 - (Date.now() - t0))); });
     setTimeout(go, 3000);
+  }
+  /* phone browser bars (top + bottom) take their colour from the page: match it on every page change */
+  function tint(){
+    var c = (getComputedStyle(D.body).getPropertyValue('--bg') || '').trim() || '#FFFFFF';
+    D.documentElement.style.background = c;
+    var m = D.querySelector('meta[name="theme-color"]'); if (m) m.setAttribute('content', c);
   }
   /* load + decode every picture of a page while it is still hidden, so it never paints in pieces */
   function warm(pg){
