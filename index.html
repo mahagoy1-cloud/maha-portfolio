@@ -1599,12 +1599,34 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
     v.style.setProperty('--vbg', '#FFFFFF'); v.style.setProperty('--vink', dark ? '#FFFFFF' : '#111111');
     v.className = dark ? 'veil dk' : 'veil'; void v.offsetWidth; v.classList.add('cover'); try { var lv = D.getElementById('loader'); lv.muted = true; lv.currentTime = 0; var lp = lv.play(); if (lp && lp.catch) lp.catch(function(){}); } catch(_) {}
     
-    setTimeout(function(){
+    var t0 = Date.now(), ready = warm(nx), done = false;
+    function go(){
+      if (done) return; done = true;
       swap();
-      requestAnimationFrame(function(){ v.classList.remove('cover'); v.classList.add('leave'); });
+      requestAnimationFrame(function(){ requestAnimationFrame(function(){ v.classList.remove('cover'); v.classList.add('leave'); }); });
       setTimeout(function(){ v.className = 'veil'; busy = false; if (pend){ pend = false; show(name()); } }, 960);
-    }, 1150);
+    }
+    /* keep the curtain down until the next page's pictures are decoded (min 1.15s, max 3s) */
+    ready.then(function(){ setTimeout(go, Math.max(0, 1150 - (Date.now() - t0))); });
+    setTimeout(go, 3000);
   }
+  /* load + decode every picture of a page while it is still hidden, so it never paints in pieces */
+  function warm(pg){
+    var ps = [];
+    pg.querySelectorAll('img').forEach(function(i){
+      if (i.loading === 'lazy') i.loading = 'eager';
+      if (i.decode) ps.push(i.decode().catch(function(){}));
+    });
+    pg.querySelectorAll('video').forEach(function(vd){ if (vd.preload !== 'auto') vd.preload = 'auto'; });
+    return Promise.all(ps);
+  }
+  /* once home is settled, quietly warm the other pages so later visits open complete */
+  (function(){
+    var later = window.requestIdleCallback || function(f){ return setTimeout(f, 1); };
+    addEventListener('load', function(){ setTimeout(function(){ later(function(){
+      Object.keys(pages).forEach(function(k){ if (pages[k] !== cur) warm(pages[k]); });
+    }); }, 2500); });
+  })();
   addEventListener('hashchange', function(){ show(name()); });
   D.addEventListener('click', function(e){
     var a = e.target.closest && e.target.closest('[data-go]');
