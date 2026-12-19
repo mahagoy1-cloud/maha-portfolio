@@ -693,8 +693,11 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
 .work2.live .hn-bk{scale:1.03; rotate:-4deg; transform:translate3d(-11%,0,0)}
 .work2 .shy-wrap .hn-bk{width:min(calc(var(--ph)*.7),72%)}
 .work2.live .hn-poster{transform:none}
-.work2.live .hn-leaf{transform:rotateY(0deg); transition-delay:.15s}
-.work2.live .hn-cv{transform:rotateY(-180deg); transition-delay:.15s}
+.hn-bk .hn-leaf{transform:scaleX(0); transform-style:flat; backface-visibility:visible}
+.hn-bk .hn-leaf img{backface-visibility:visible}
+.hn-bk .hn-cv{transform:none; transform-origin:1.9% 50%; backface-visibility:visible}
+.work2.live .hn-leaf{transform:scaleX(1); transition-delay:.35s}
+.work2.live .hn-cv{transform:scaleX(0); transition-delay:0s}
 }
 
 @media (prefers-reduced-motion:reduce){.shy-wrap .hn-bk{animation:none}}
@@ -1577,7 +1580,10 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
   (function(){
     if (!matchMedia('(hover:none),(pointer:coarse)').matches || !('IntersectionObserver' in window)) return;
     var els = D.querySelectorAll('#heroLink, .work2');
-    var ob = new IntersectionObserver(function(es){ es.forEach(function(e){ var el = e.target; clearTimeout(el._lv); if (e.isIntersecting) el._lv = setTimeout(function(){ el.classList.add('live'); }, 450); else el.classList.remove('live'); }); }, {rootMargin:'-34% 0px -38% 0px', threshold:0});
+    var ob = new IntersectionObserver(function(es){ es.forEach(function(e){ var el = e.target; clearTimeout(el._lv); if (e.isIntersecting) el._lv = setTimeout(function(){ el.classList.add('live'); }, 450); }); }, {rootMargin:'-34% 0px -38% 0px', threshold:0});
+    /* reset only once the card has fully left the screen, so it never closes mid-scroll */
+    var out = new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting){ clearTimeout(e.target._lv); e.target.classList.remove('live'); } }); }, {threshold:0});
+    els.forEach(function(el){ out.observe(el); });
     els.forEach(function(el){ ob.observe(el); });
   })();
   /* ---- routing with a blur-focus page change ---- */
