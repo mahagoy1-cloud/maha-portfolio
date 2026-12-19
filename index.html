@@ -688,7 +688,9 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
 .hero-link.live .tkt{transition-delay:.08s}.hero-link.live .pot{transition-delay:.16s}
 .hero-link.live .phone{scale:1.03; rotate:-6deg}
 .work2.live .shy[data-proj="Shyatin"]{scale:1.03; rotate:-4deg}
-.work2.live .hn-bk{scale:1.03; rotate:-4deg}
+.shy-wrap .hn-bk{left:0; transition:scale .9s cubic-bezier(.22,.8,.2,1), rotate 1s cubic-bezier(.22,.8,.2,1), left 1s cubic-bezier(.22,.8,.2,1)}
+.work2.live .hn-bk{scale:1.03; rotate:-4deg; left:-8%}
+.work2 .shy-wrap .hn-bk{width:min(calc(var(--ph)*.7),72%)}
 .work2.live .hn-poster{transform:none}
 .work2.live .hn-leaf{transform:rotateY(0deg); transition-delay:.15s}
 .work2.live .hn-cv{transform:rotateY(-180deg); transition-delay:.15s}
@@ -1574,7 +1576,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
   (function(){
     if (!matchMedia('(hover:none),(pointer:coarse)').matches || !('IntersectionObserver' in window)) return;
     var els = D.querySelectorAll('#heroLink, .work2');
-    var ob = new IntersectionObserver(function(es){ es.forEach(function(e){ e.target.classList.toggle('live', e.isIntersecting); }); }, {rootMargin:'-28% 0px -28% 0px', threshold:0});
+    var ob = new IntersectionObserver(function(es){ es.forEach(function(e){ var el = e.target; clearTimeout(el._lv); if (e.isIntersecting) el._lv = setTimeout(function(){ el.classList.add('live'); }, 450); else el.classList.remove('live'); }); }, {rootMargin:'-34% 0px -38% 0px', threshold:0});
     els.forEach(function(el){ ob.observe(el); });
   })();
   /* ---- routing with a blur-focus page change ---- */
