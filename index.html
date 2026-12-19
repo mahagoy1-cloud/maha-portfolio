@@ -473,6 +473,9 @@ body.menu-open .menu a.m[aria-current="page"]{opacity:.45}
 .st-below{margin:0 0 clamp(18px,2.6vw,34px)}
 .st-hint0{justify-content:center; margin:0 0 clamp(18px,2.4vw,30px)}
 .st-hint1{margin:clamp(14px,2vw,26px) 0 0}
+.mcur{display:inline-block; width:auto; height:1.15em; margin-left:.6em; vertical-align:-.25em; color:var(--ink); animation:mcur 2.4s ease-in-out infinite}
+@keyframes mcur{0%,100%{translate:-7px 0}50%{translate:9px 1px}}
+@media (prefers-reduced-motion:reduce){.mcur{animation:none}}
 .st-h .st-c{margin:0; top:0; vertical-align:baseline; font-size:clamp(12px,1.2vw,15px)}
 .st-top{display:flex; flex-direction:column-reverse; align-items:center; gap:8px}
 .st-top .st-c{margin:0; top:0; vertical-align:baseline; font-size:clamp(12px,1.2vw,15px)}
@@ -956,7 +959,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
       </div>
       <p class="st-hint st-hint0">(Human-made art)</p>
       <div class="rail" id="rail" role="list"></div>
-      <p class="st-hint st-hint0 st-hint1"><span class="hd">Move across the line-up</span><span class="ht">Swipe through the line-up <i class="arw">→</i></span></p>
+      <p class="st-hint st-hint0 st-hint1"><span class="hd">Move across the line-up <svg class="mcur" viewBox="0 0 12 16" aria-hidden="true"><path d="M1 1v12.2l3.1-2.9 2.2 4.8 2-.9-2.2-4.7H10.4Z" fill="currentColor" stroke="var(--bg,#fff)" stroke-width=".9" stroke-linejoin="round"/></svg></span><span class="ht">Swipe through the line-up <i class="arw">→</i></span></p>
     </section>
   </div>
   <footer class="foot"><div class="wrap"><div class="foot-row" data-reveal>
