@@ -28,7 +28,7 @@ body[data-page="project"]{--bg:#0F0E12; --ink:#FFFFFF; --muted:#A9A8AE; --line:#
 body{margin:0}
 [hidden]{display:none!important}
 html{scroll-behavior:auto}
-body{background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.5; transition:background .5s var(--ease), color .5s var(--ease); -webkit-font-smoothing:antialiased; overflow-x:hidden}
+body{background:var(--bg); color:var(--ink); font-family:var(--font); font-size:16px; line-height:1.5; -webkit-font-smoothing:antialiased; overflow-x:hidden}
 a{color:inherit}
 button{font:inherit; color:inherit; background:none; border:0; padding:0; cursor:pointer}
 img{display:block; max-width:100%; height:auto}
@@ -1605,11 +1605,16 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
       if (done) return; done = true;
       swap();
       requestAnimationFrame(function(){ requestAnimationFrame(function(){ v.classList.remove('cover'); v.classList.add('leave'); }); });
-      setTimeout(function(){ v.className = 'veil idle'; busy = false; if (pend){ pend = false; show(name()); } }, 960);
+      setTimeout(function(){ v.className = 'veil idle'; nudge(); busy = false; if (pend){ pend = false; show(name()); } }, 960);
     }
     /* keep the curtain down until the next page's pictures are decoded (min 1.15s, max 3s) */
     ready.then(function(){ setTimeout(go, Math.max(0, 1150 - (Date.now() - t0))); });
     setTimeout(go, 3000);
+  }
+  /* Safari re-reads the bar colour when the page moves: a 1px nudge after each page change */
+  function nudge(){
+    if (!matchMedia('(hover:none),(pointer:coarse)').matches || scrollY > 2) return;
+    scrollTo(0, 1); requestAnimationFrame(function(){ requestAnimationFrame(function(){ if (scrollY <= 2) scrollTo(0, 0); }); });
   }
   /* phone browser bars (top + bottom) take their colour from the page: match it on every page change */
   function tint(){
