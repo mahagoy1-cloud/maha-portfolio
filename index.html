@@ -688,8 +688,9 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
 .hero-link.live .tkt{transition-delay:.08s}.hero-link.live .pot{transition-delay:.16s}
 .hero-link.live .phone{scale:1.03; rotate:-6deg}
 .work2.live .shy[data-proj="Shyatin"]{scale:1.03; rotate:-4deg}
-.shy-wrap .hn-bk{left:0; transition:scale .9s cubic-bezier(.22,.8,.2,1), rotate 1s cubic-bezier(.22,.8,.2,1), left 1s cubic-bezier(.22,.8,.2,1)}
-.work2.live .hn-bk{scale:1.03; rotate:-4deg; left:-8%}
+.shy-wrap .hn-bk{transform:translate3d(0,0,0); transition:scale .9s cubic-bezier(.22,.8,.2,1), rotate 1s cubic-bezier(.22,.8,.2,1), transform 1s cubic-bezier(.22,.8,.2,1); will-change:transform,rotate,scale}
+.hn-poster,.hn-cv,.hn-leaf{will-change:transform}
+.work2.live .hn-bk{scale:1.03; rotate:-4deg; transform:translate3d(-11%,0,0)}
 .work2 .shy-wrap .hn-bk{width:min(calc(var(--ph)*.7),72%)}
 .work2.live .hn-poster{transform:none}
 .work2.live .hn-leaf{transform:rotateY(0deg); transition-delay:.15s}
