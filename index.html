@@ -1576,16 +1576,6 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
   try { if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; } catch(e){}
   scrollTo(0, 0); addEventListener('pageshow', function(){ scrollTo(0, 0); });
 
-  /* ---- phones: animate the project cards when they come into view ---- */
-  (function(){
-    if (!matchMedia('(hover:none),(pointer:coarse)').matches || !('IntersectionObserver' in window)) return;
-    var els = D.querySelectorAll('#heroLink, .work2');
-    var ob = new IntersectionObserver(function(es){ es.forEach(function(e){ var el = e.target; clearTimeout(el._lv); if (e.isIntersecting) el._lv = setTimeout(function(){ el.classList.add('live'); }, 450); }); }, {rootMargin:'-34% 0px -38% 0px', threshold:0});
-    /* reset only once the card has fully left the screen, so it never closes mid-scroll */
-    var out = new IntersectionObserver(function(es){ es.forEach(function(e){ if (!e.isIntersecting){ clearTimeout(e.target._lv); e.target.classList.remove('live'); } }); }, {threshold:0});
-    els.forEach(function(el){ out.observe(el); });
-    els.forEach(function(el){ ob.observe(el); });
-  })();
   /* ---- routing with a blur-focus page change ---- */
   function name(){ var h = (location.hash || '').replace('#',''); return pages[h] ? h : 'home'; }
   function show(n, first){
@@ -1697,17 +1687,21 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
 })();
 /* reliable tap on the home project cards (phones) */
 (function(){
-  var sx=0, sy=0, st=0, tgt=null, fired=0;
+  var sx=0, sy=0, st=0, tgt=null, fired=0, busy=false;
   function pick(e){ var t=e.target.closest && e.target.closest('#heroLink, .stage .tag, .work2'); return t; }
   document.addEventListener('touchstart', function(e){ var t=e.touches[0]; sx=t.clientX; sy=t.clientY; st=Date.now(); tgt=pick(e); }, {passive:true});
   document.addEventListener('touchend', function(e){
     if (!tgt) return; var t=e.changedTouches[0];
     if (Math.abs(t.clientX-sx)<12 && Math.abs(t.clientY-sy)<12 && Date.now()-st<600){
       var w2t = tgt.closest('.work2'); var to = w2t ? '#'+(w2t.dataset.go||'shyatin') : '#project'; tgt=null; fired=Date.now();
-      if (location.hash !== to) location.hash = to;
+      if (busy) return; busy = true;
+      var card = w2t || document.getElementById('heroLink');
+      card.classList.add('live');                      /* play the hover motion first */
+      setTimeout(function(){ if (location.hash !== to) location.hash = to; }, 1250);
+      setTimeout(function(){ card.classList.remove('live'); busy = false; }, 2300);
     } else tgt=null;
   }, {passive:true});
-  document.addEventListener('click', function(e){ if (Date.now()-fired<700 && pick(e)) e.preventDefault(); }, true);
+  document.addEventListener('click', function(e){ if ((busy || Date.now()-fired<700) && pick(e)){ e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 })();
 /* dock taps: fire on touchend even if the finger slides a little */
 (function(){
