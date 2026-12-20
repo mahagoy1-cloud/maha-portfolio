@@ -1656,6 +1656,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
       else if (kind === 'tick'){   /* project hover: a small, soft taste of the "open" sound — a gentle rising breath and one glassy note */
         var hv = note(c, 523.25, t, .18, .02, 'sine'); hv.frequency.setValueAtTime(392, t); hv.frequency.exponentialRampToValueAtTime(783.99, t + .1);
         air(c, t, .16, .008, 800, 3000); mar(c, 1318.51, t + .08, .18, .012, .15); }
+      else if (kind === 'success'){ mar(c, 1046.5, t, .18, .04, -.15); mar(c, 1567.98, t + .085, .4, .04, .15); pop(c, 2093, t + .17, .08, .014, .3); }   /* copied! bright two-step ding */
       else if (kind === 'click'){ pop(c, 1318.5, t, .06, .03); mar(c, 1046.5, t + .004, .12, .025); }               /* tabs, copy */
       else if (kind === 'open'){   /* choose a project: quick rising swoop, then a bright two-note chime (like stepping into something) */
         var sw = note(c, 392, t, .16, .03, 'sine'); sw.frequency.setValueAtTime(392, t); sw.frequency.exponentialRampToValueAtTime(1174.66, t + .12);
@@ -1685,7 +1686,8 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
       var k = t.closest('#heroLink, .work2, .stage .tag') ? 'open'
             : t.closest('#dkContact') ? (D.getElementById('dock').classList.contains('open') ? 'close' : 'click')
             : t.closest('.dk-pill a[data-go], .nav .brand') ? (/project|shyatin|hanaji/.test(D.body.dataset.page || '') ? 'close' : 'click')
-            : t.closest('[data-copy], .next a, a[data-go]') ? 'click' : null;
+            : t.closest('[data-copy]') ? 'success'
+            : t.closest('.next a, a[data-go]') ? 'click' : null;
       if (!k || !ctx()) return;
       var a = t.closest('a[data-go]'); if (a && a.dataset.go === (D.body.dataset.page || '')) return;   /* already there: stay quiet */
       setTimeout(function(){ play(k); }, 0);
