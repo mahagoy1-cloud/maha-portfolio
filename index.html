@@ -690,10 +690,10 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
 @media (hover:hover) and (pointer:fine){.shy-wrap:hover .shy[data-proj="Shyatin"]{scale:1.03; rotate:-4deg}}
 @media (prefers-reduced-motion:reduce){.shy-wrap .shy[data-proj="Shyatin"]{animation:none}}
 .shy-wrap .hn-bk{display:block; position:relative; z-index:1; isolation:isolate; width:min(calc(var(--ph)*.7),88%); margin-inline:auto; rotate:0deg; animation:bob 8s ease-in-out infinite; transition:scale .9s cubic-bezier(.22,.8,.2,1), rotate 1s cubic-bezier(.22,.8,.2,1); will-change:rotate,scale}
-.shy-wrap .hn-bk .shy{width:100%; display:block; z-index:1; opacity:1}
+.shy-wrap .hn-bk .shy{width:100%; display:block; z-index:1; opacity:1; transform:none}   /* no scroll zoom on the book itself: the leaflet + cover must stay locked to it */
 
 .hn-bk{perspective:1400px}
-.hn-leaf{position:absolute; z-index:2; left:0; top:24%; width:20.714%; aspect-ratio:290/396; transform-origin:95.17% 50%; transform:rotateY(-178deg); transform-style:preserve-3d; transition:transform 1s cubic-bezier(.22,.8,.2,1); pointer-events:none}
+.hn-leaf{position:absolute; z-index:2; left:0; top:23.6%; width:20.714%; aspect-ratio:290/396; transform-origin:95.17% 50%; transform:rotateY(-178deg); transform-style:preserve-3d; transition:transform 1s cubic-bezier(.22,.8,.2,1); pointer-events:none}
 @media (hover:hover) and (pointer:fine){.shy-wrap:hover .hn-leaf{transform:rotateY(0deg)}}
 
 .hn-leaf img{position:absolute; inset:0; width:100%; height:100%; display:block; backface-visibility:hidden; -webkit-backface-visibility:hidden}
