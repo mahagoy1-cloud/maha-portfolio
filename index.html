@@ -73,18 +73,23 @@ a,button,[data-go],[data-proj]{touch-action:manipulation; -webkit-tap-highlight-
 .page.active{animation:none}
 .page.pg-out{animation:pgout .38s cubic-bezier(.55,0,.8,.2) both; pointer-events:none}
 @keyframes pgout{to{opacity:0; translate:0 -28px}}
-/* sound toggle */
-.snd{grid-column:3; grid-row:1; justify-self:end; margin-top:10px; display:inline-flex; align-items:center; gap:8px; padding:6px 0; background:none; border:0; color:var(--ink); font:500 11px/1 var(--mono); letter-spacing:.08em; text-transform:uppercase; cursor:pointer; pointer-events:auto}
-.snd-b{display:inline-flex; align-items:flex-end; gap:2px; height:11px}
-.snd-b i{display:block; width:2px; height:100%; background:currentColor; transform-origin:bottom; transform:scaleY(.25); transition:transform .3s}
-.snd[aria-pressed="true"] .snd-b i{animation:eq 1s ease-in-out infinite}
-.snd[aria-pressed="true"] .snd-b i:nth-child(2){animation-delay:-.35s}
-.snd[aria-pressed="true"] .snd-b i:nth-child(3){animation-delay:-.7s}
-.snd[aria-pressed="true"] .snd-b i:nth-child(4){animation-delay:-.15s}
-@keyframes eq{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
-.snd .snd-t{opacity:.75; transition:opacity .25s}
-.snd:hover .snd-t{opacity:1}
-@media (max-width:900px){.snd{margin-top:6px; font-size:10px}}
+/* sound toggle: a tiny waveform inside the dock; flat line when off, wiggles only while a sound plays */
+.dk-pill .snd{display:grid; place-items:center; padding:11px 16px 11px 12px; background:none; border:0; color:inherit; cursor:pointer}
+.snd-b{display:flex; align-items:center; gap:2px; height:14px}
+.snd-b i{display:block; width:2px; height:14px; background:currentColor; border-radius:1px; transform:scaleY(var(--h,.2)); transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.snd-b i:nth-child(1){--h:.35}.snd-b i:nth-child(2){--h:.7}.snd-b i:nth-child(3){--h:1}.snd-b i:nth-child(4){--h:.6}.snd-b i:nth-child(5){--h:.3}
+.snd[aria-pressed="false"] .snd-b i{--h:.12; opacity:.55}
+.snd.play .snd-b i{animation:eq .5s ease-in-out 2}
+.snd.play .snd-b i:nth-child(2){animation-delay:-.2s}.snd.play .snd-b i:nth-child(4){animation-delay:-.35s}
+@keyframes eq{50%{transform:scaleY(calc(1.15 - var(--h)))}}
+.dock.open .dk-card > *{animation:ctin .9s cubic-bezier(.16,1,.3,1) calc(.08s + var(--k,0)*70ms + var(--n,0)*55ms) both}
+@keyframes ctin{from{clip-path:inset(0 0 100% 0); transform:translateY(100%)}to{clip-path:inset(0 0 0 0); transform:none}}
+/* one sliding highlight for the tabs: the leading edge moves first, the trailing edge follows (stretch) */
+.dk-pill{position:relative; isolation:isolate}
+.dk-ind{position:absolute; z-index:-1; top:5px; bottom:5px; left:var(--l,5px); right:var(--r,100%); border-radius:999px; background:var(--dk-on); box-shadow:0 1px 6px rgba(0,0,0,.08); opacity:0; transition:left .48s cubic-bezier(.65,0,.35,1) var(--dl,0s), right .48s cubic-bezier(.65,0,.35,1) var(--dr,0s), opacity .25s}
+.dk-ind.on{opacity:1}
+.dk-pill.ind a[aria-current="page"],.dk-pill.ind a[aria-current="page"]:hover,.dock.open .dk-pill.ind #dkContact{background:transparent!important; box-shadow:none!important}
+
 @keyframes focus{from{opacity:0; translate:0 8px}}
 .nav-in>*>*{animation:focus .9s var(--ease) both; animation-delay:calc(var(--i,0)*80ms + 80ms)}
 [data-reveal]{opacity:0; translate:0 22px; transition:opacity .8s var(--ease) calc(var(--d,0)*70ms), translate .9s var(--ease) calc(var(--d,0)*70ms)}
@@ -944,7 +949,6 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
 
 <header class="nav" id="nav">
   <div class="nav-in">
-    <button class="snd" id="snd" type="button" aria-pressed="true" aria-label="Sound"><span class="snd-b" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="snd-t">Sound on</span></button>
     <a class="brand" href="#home" data-go="home" aria-label="Maha, home" style="--i:2"><svg class="logo" viewBox="-5 12 372 112" aria-hidden="true" focusable="false"><g class="lf"><path class="lfp" style="fill:var(--ink)" d="M24.9216 20.0066C25.8316 19.9584 28.1101 19.9963 28.4109 21.1314C28.5968 22.2653 27.1434 23.0889 26.4842 23.8803C24.0471 26.8061 22.4452 31.7663 24.76 35.1943C26.485 37.7489 29.2503 36.6858 31.805 36.7573C32.8654 36.787 33.6175 36.837 34.6728 37.0183C35.6904 37.1937 36.6922 37.4497 37.6689 37.7837C38.9448 38.2335 40.2871 38.9736 41.6396 39.0291C42.7383 39.0742 44.0546 38.1836 45.1534 37.77C46.1973 37.3662 47.2922 37.1081 48.407 37.003C51.5047 36.7163 54.8561 39.01 57.4951 37.2014C60.5767 35.0895 61.287 30.2411 60.2279 26.9007C59.9259 25.9478 59.4008 25.0452 59.1088 24.0554C59.9403 20.9578 62.7044 22.1804 64.451 23.6412C70.49 28.6494 73.1475 37.7237 71.0604 45.2235C70.5074 47.2239 69.8737 48.2082 71.3287 49.9968C79.1177 59.5716 82.5235 72.9522 73.6867 83.2474C74.2471 83.7614 75.1122 84.348 75.7335 84.8694C77.3825 86.2755 78.5375 88.1693 79.0299 90.2748C80.6407 96.8686 77.6211 106.935 70.2556 108.702C68.6895 109.223 65.4179 109.064 63.9664 108.361C61.5876 107.111 62.2145 106.243 60.333 108.543C57.9814 111.418 54.0128 114.182 50.6258 115.647C43.8095 118.608 36.082 118.707 29.1921 115.92C23.0937 113.521 18.6936 109.384 15.6675 103.626C14.8518 102.074 14.1921 100.419 13.4904 98.8083C11.7485 99.8518 9.04903 100.077 7.23345 99.2204C0.714511 96.0735 -0.289427 88.053 2.23047 81.8592C3.2681 79.3087 4.86178 78.292 7.21537 77.3368C6.36148 75.7773 5.77151 74.6017 5.26081 72.8608C3.36936 66.4128 5.62218 59.444 9.07297 53.9274C9.78754 52.785 11.7377 50.4586 11.8567 49.3162C12.0654 47.3148 10.7765 44.2541 10.5472 42.1265C9.98435 36.9048 11.5287 30.5572 14.7141 26.4174C17.5384 22.7467 20.4051 20.703 24.9216 20.0066Z"/><path class="le" style="fill:var(--eye)" d="M47.8374 94.7812C49.5466 94.8175 51.0137 95.7064 51.4226 97.3002C51.6775 98.3173 51.4861 99.3866 50.8907 100.272C50.2652 101.193 49.3865 101.674 48.2653 101.907C47.5051 101.912 46.5498 101.61 45.9267 101.223C45.1559 100.747 44.6238 100.002 44.4498 99.1573C44.2467 98.1663 44.4736 97.1413 45.081 96.3046C45.8325 95.2887 46.6165 94.9926 47.8374 94.7812Z"/><path class="le" style="fill:var(--eye)" d="M24.1216 91.2415C28.434 90.8404 30.2238 96.0829 25.379 98.3334C19.9997 98.6635 19.8738 92.0059 24.1216 91.2415Z"/></g><path class="lw" style="fill:var(--ink)" d="M199.262 102.183C199.33 103.557 199.502 104.896 199.777 106.201C200.12 107.506 200.532 108.467 201.013 109.085C200.395 109.703 199.433 110.425 198.128 111.249C196.892 112.073 195.45 112.725 193.802 113.206C192.222 113.755 190.539 113.996 188.754 113.927C186.075 113.79 183.912 112.657 182.264 110.528C180.684 108.398 179.86 105.754 179.791 102.595C179.791 101.977 179.791 100.844 179.791 99.1955C179.791 97.4785 179.791 95.6585 179.791 93.7355C179.791 91.8124 179.791 90.2328 179.791 88.9966C179.791 87.829 179.482 86.6958 178.864 85.597C178.314 84.4981 177.662 83.8456 176.907 83.6396C175.876 83.2962 175.018 83.9143 174.331 85.4939C174.194 85.8373 173.747 86.6958 172.992 88.0694C172.236 89.3743 171.378 90.9196 170.416 92.7053C169.524 94.4909 168.665 96.2766 167.841 98.0623C167.085 99.8479 166.57 101.393 166.296 102.698C166.021 103.934 166.193 104.69 166.811 104.965C166.536 105.651 166.021 106.647 165.265 107.952C164.579 109.257 163.411 110.39 161.763 111.352C160.183 112.245 157.917 112.588 154.964 112.382C153.384 112.245 151.358 111.283 148.885 109.497C146.413 107.712 144.043 104.449 141.777 99.7106C139.648 95.1777 137.897 92.1215 136.523 90.5419C135.218 88.8936 134.257 88.1381 133.639 88.2755C133.089 88.3441 132.643 88.7219 132.299 89.4087C132.025 90.0955 131.75 91.057 131.475 92.2932C131.338 92.9113 131.269 93.9415 131.269 95.3838C131.269 96.826 131.338 98.44 131.475 100.226C131.613 102.011 131.853 103.694 132.196 105.274C132.608 106.853 133.123 108.055 133.742 108.879C133.192 109.223 132.196 109.806 130.754 110.631C129.38 111.455 127.801 112.21 126.015 112.897C124.298 113.515 122.616 113.824 120.967 113.824C118.495 113.755 116.434 113.103 114.786 111.867C113.138 110.562 112.142 108.021 111.799 104.243C111.73 103.625 111.696 101.874 111.696 98.9894C111.696 96.1049 111.696 92.4649 111.696 88.0694C111.696 83.6739 111.696 78.9694 111.696 73.9558C111.696 68.8735 111.696 63.86 111.696 58.915C111.696 53.9701 111.696 49.4373 111.696 45.3165C111.764 41.1958 111.799 37.8992 111.799 35.4267C111.799 32.9543 111.799 31.718 111.799 31.718C112.554 31.5807 113.825 31.5463 115.61 31.615C117.396 31.6837 119.353 31.9584 121.482 32.4392C123.611 32.9199 125.569 33.7097 127.354 34.8086C129.14 35.8388 130.376 37.3154 131.063 39.2384C131.063 39.2384 131.372 39.8909 131.99 41.1958C132.677 42.432 133.57 44.0803 134.669 46.1407C135.768 48.1324 136.935 50.2958 138.171 52.6309C139.476 54.966 140.713 57.2667 141.88 59.5332C143.116 61.7996 144.181 63.7913 145.074 65.5083C146.035 67.2252 146.688 68.4271 147.031 69.1139C148.199 71.1056 149.297 72.4792 150.328 73.2347C151.427 73.9902 152.594 74.4022 153.83 74.4709C156.371 74.4709 158.81 72.5136 161.145 68.5988C161.488 67.9807 162.175 66.6758 163.205 64.6841C164.235 62.6237 165.437 60.1856 166.811 57.3698C168.184 54.5539 169.592 51.6694 171.034 48.7162C172.545 45.763 173.919 43.0158 175.155 40.4747C176.391 37.8648 177.387 35.7701 178.143 34.1905C178.967 32.5422 179.379 31.718 179.379 31.718C179.86 31.6494 180.547 31.615 181.439 31.615C182.401 31.5463 183.431 31.5807 184.53 31.718C186.453 31.8554 188.479 32.2331 190.608 32.8512C192.806 33.4694 194.694 34.4309 196.274 35.7358C197.922 37.0407 198.85 38.792 199.056 40.9897C199.193 42.1573 199.296 44.0803 199.365 46.7588C199.433 49.3686 199.468 52.4935 199.468 56.1335C199.468 59.7049 199.468 63.5166 199.468 67.5686C199.468 71.6207 199.433 75.6041 199.365 79.5188C199.365 83.4336 199.33 87.0392 199.262 90.3358C199.262 93.6324 199.262 96.3453 199.262 98.4743C199.262 100.535 199.262 101.771 199.262 102.183ZM292.536 75.223C293.609 75.223 294.146 76.1285 294.146 77.9394C294.146 81.0581 291.966 85.099 287.606 90.0622L284.739 92.9797C276.054 101.665 267.871 107.45 260.192 110.334C255.43 112.111 252.009 112.027 249.93 110.082C248.22 108.439 246.862 105.79 245.856 102.135L244.648 97.7584L233.934 104.348L227.747 107.869C220.369 111.893 214.836 113.905 211.147 113.905C206.419 113.905 202.478 112.078 199.326 108.422C196.308 104.968 194.799 100.961 194.799 96.4003C194.799 91.9066 196.593 87.8992 200.181 84.378C205.312 79.3478 213.411 74.7368 224.477 70.5449C234.94 66.6214 243.391 64.6596 249.829 64.6596C252.009 64.6596 253.099 65.7327 253.099 67.8789C253.099 69.3544 252.814 70.4611 252.244 71.1989C251.674 71.9366 250.5 72.6912 248.723 73.4625L242.385 76.1788C232.995 80.1023 226.12 84.1768 221.761 88.4022C220.52 89.5759 219.9 90.7161 219.9 91.8228C219.9 92.9294 220.788 93.4827 222.566 93.4827C224.309 93.4827 228.367 91.6048 234.739 87.8489L238.914 85.3841C245.386 81.494 250.802 79.549 255.162 79.549C258.85 79.549 261.298 81.1755 262.506 84.4283C262.807 85.3002 263.092 86.1889 263.361 87.0944C263.629 87.9663 263.897 88.7543 264.166 89.4586C264.769 91.1018 265.306 91.9234 265.775 91.9234C266.278 91.9234 266.983 91.6886 267.888 91.2191C268.793 90.7161 269.783 90.0957 270.856 89.358C271.962 88.5867 273.103 87.7483 274.276 86.8428L280.363 81.9635C285.762 77.4699 289.82 75.223 292.536 75.223ZM286.953 105.354C288.495 104.013 289.904 102.571 291.178 101.028C292.519 99.4184 293.961 97.8087 295.504 96.1991C295.839 95.8637 296.175 95.4613 296.51 94.9918C296.845 94.5223 297.181 94.0193 297.516 93.4827C297.784 93.0803 298.12 92.7114 298.522 92.3761C298.924 91.9737 299.26 91.6048 299.528 91.2694C299.729 90.9341 299.964 90.6658 300.232 90.4646C300.568 90.2634 300.903 90.0287 301.238 89.7604C301.574 89.425 301.875 89.1567 302.144 88.9555C302.412 88.6873 302.714 88.419 303.049 88.1507C303.653 87.6812 304.223 87.2117 304.759 86.7422C305.296 86.2057 305.933 85.7697 306.671 85.4344C307.073 85.3673 307.375 85.2332 307.576 85.032C307.778 84.7637 308.012 84.4954 308.281 84.2271C308.616 84.2942 308.918 84.2607 309.186 84.1265C309.454 83.9924 309.756 83.8582 310.092 83.7241C311.03 83.9253 311.768 84.2942 312.305 84.8308C312.908 85.3673 313.479 85.9039 314.015 86.4404C314.485 86.6416 314.853 86.8428 315.122 87.0441C315.39 87.1782 315.658 87.3459 315.927 87.5471C316.195 88.0836 316.43 88.5867 316.631 89.0561C316.832 89.5256 316.933 90.0622 316.933 90.6658C316.933 91.0682 316.899 91.4706 316.832 91.8731C316.765 92.2755 316.698 92.6779 316.631 93.0803C316.363 93.8852 316.262 94.3211 316.329 94.3882C316.396 94.4552 316.43 94.5559 316.43 94.69C316.497 95.2265 316.295 95.7966 315.826 96.4003C315.424 96.9368 315.323 97.5069 315.524 98.1105C315.591 98.3118 315.491 98.8148 315.222 99.6196C315.021 100.424 314.954 100.927 315.021 101.129C315.155 101.531 315.222 102.068 315.222 102.738C315.222 103.342 315.39 103.778 315.725 104.046C316.396 104.314 316.866 104.449 317.134 104.449C317.402 104.449 317.637 104.449 317.838 104.449C318.643 104.046 319.649 103.376 320.856 102.437C322.063 101.43 322.969 100.592 323.573 99.9214C324.243 99.3849 324.847 98.8818 325.383 98.4124C325.92 97.8758 326.658 97.3728 327.597 96.9033C328.402 96.3667 328.938 95.9643 329.206 95.696C329.475 95.3607 329.911 94.8577 330.514 94.187C330.715 93.9858 330.95 93.7846 331.218 93.5833C331.554 93.3821 331.856 93.1474 332.124 92.8791C332.325 92.6779 332.593 92.4767 332.929 92.2755C333.264 92.0072 333.532 91.8395 333.734 91.7725C334.002 91.7725 334.371 91.7725 334.84 91.7725C335.377 91.7725 335.712 91.9066 335.846 92.1749C335.98 92.7114 335.98 93.1809 335.846 93.5833C335.712 93.9858 335.544 94.3546 335.343 94.69C335.075 95.0924 334.773 95.4613 334.438 95.7966C334.17 96.2661 333.868 96.7021 333.532 97.1045C333.197 97.4398 332.828 97.8423 332.426 98.3118C332.023 98.7142 331.554 99.0495 331.017 99.3178C330.682 99.7202 330.347 100.089 330.011 100.424C329.743 100.693 329.441 100.995 329.106 101.33C328.77 101.665 328.469 102.034 328.2 102.437C327.932 102.839 327.63 103.208 327.295 103.543C326.557 104.147 325.819 104.75 325.082 105.354C324.411 105.891 323.774 106.528 323.17 107.266C322.835 107.4 322.566 107.567 322.365 107.769C322.164 107.903 321.929 108.037 321.661 108.171C320.99 108.372 320.353 108.708 319.75 109.177C319.146 109.647 318.509 110.15 317.838 110.686C317.234 111.156 316.597 111.592 315.927 111.994C315.256 112.396 314.518 112.564 313.713 112.497C312.976 112.832 312.338 112.866 311.802 112.598C311.265 112.262 310.729 111.927 310.192 111.592C309.454 111.122 308.75 110.585 308.079 109.982C307.409 109.378 307.006 108.54 306.872 107.467C306.738 105.723 306.939 104.08 307.476 102.537C308.012 100.995 308.415 99.4519 308.683 97.9093C308.683 97.7752 308.717 97.5405 308.784 97.2051C308.918 96.8027 308.985 96.4003 308.985 95.9978C309.052 95.5284 309.085 95.1259 309.085 94.7906C309.153 94.3882 309.153 94.1199 309.085 93.9858C308.951 93.8516 308.851 93.6169 308.784 93.2815C308.784 92.9462 308.515 92.6108 307.979 92.2755C307.643 92.0743 307.509 92.0407 307.576 92.1749C307.643 92.309 307.375 92.3761 306.772 92.3761C306.235 92.5773 305.766 92.8456 305.363 93.1809C304.961 93.5163 304.525 93.8516 304.055 94.187C303.385 94.9247 302.613 95.5954 301.741 96.1991C300.937 96.8027 300.232 97.5069 299.629 98.3118C299.092 98.9154 298.589 99.519 298.12 100.123C297.65 100.726 297.114 101.33 296.51 101.934C295.638 102.94 294.733 103.946 293.794 104.952C292.855 105.958 291.916 106.93 290.977 107.869C290.507 108.406 290.071 108.942 289.669 109.479C289.266 110.015 288.83 110.552 288.361 111.089C287.556 112.095 286.684 113.067 285.745 114.006C285.343 114.677 284.773 115.314 284.035 115.918C283.297 116.521 282.559 116.957 281.822 117.225C281.62 117.091 281.419 117.091 281.218 117.225C280.95 117.36 280.715 117.427 280.514 117.427C279.709 117.091 279.239 116.89 279.105 116.823C278.971 116.823 278.871 116.689 278.804 116.421C278.133 116.018 277.898 115.347 278.099 114.408C278.233 113.537 278.368 112.765 278.502 112.095C279.172 109.076 280.111 106.092 281.319 103.141C282.459 100.123 283.364 97.1716 284.035 94.2876C284.37 93.1474 284.706 92.1078 285.041 91.1688C285.376 90.1628 285.779 89.1232 286.248 88.0501C286.718 87.1111 287.02 86.1721 287.154 85.2332C287.355 84.2271 287.69 83.2546 288.16 82.3156C288.428 81.8462 288.663 81.3431 288.864 80.8066C289.065 80.27 289.266 79.767 289.468 79.2975C290.205 77.9561 290.91 76.3129 291.58 74.3679C292.251 72.3558 292.955 70.5785 293.693 69.0359C294.498 66.8896 295.336 64.8105 296.208 62.7984C297.08 60.7863 298.053 58.8077 299.126 56.8627C299.461 55.5213 299.863 54.2805 300.333 53.1404C300.869 51.9331 301.507 50.7594 302.244 49.6192C302.915 48.7473 303.351 48.0431 303.552 47.5065C303.821 46.9699 304.122 46.4669 304.458 45.9974C305.263 45.0585 306.168 44.3207 307.174 43.7841C308.18 43.1805 309.052 42.4092 309.79 41.4702C310.326 41.202 310.829 41.0008 311.299 40.8666C311.835 40.7325 312.338 40.5648 312.808 40.3636C312.942 40.4977 313.009 40.6989 313.009 40.9672C313.076 41.1684 313.11 41.3696 313.11 41.5708C313.244 41.5708 313.277 41.7721 313.21 42.1745C313.143 42.5769 313.143 42.9122 313.21 43.1805C313.21 44.1866 313.11 44.8573 312.908 45.1926C312.774 45.528 312.64 45.8968 312.506 46.2993C312.439 46.7017 312.405 47.0706 312.405 47.4059C312.405 47.6742 312.372 47.9425 312.305 48.2107C312.104 48.8144 312.003 49.1832 312.003 49.3174C312.07 49.3845 312.104 49.4851 312.104 49.6192C312.104 49.8875 312.07 50.1893 312.003 50.5246C311.936 50.86 311.902 51.1953 311.902 51.5307C311.835 52.2685 311.634 53.0398 311.299 53.8446C311.03 54.6494 310.796 55.3872 310.595 56.0579C310.192 56.5274 309.957 56.8963 309.89 57.1645C309.823 57.4328 309.689 57.6005 309.488 57.6676C309.085 58.8077 308.717 59.9144 308.381 60.9875C308.046 62.0606 307.543 63.0667 306.872 64.0056C306.604 64.7434 306.235 65.4812 305.766 66.2189C305.363 66.8896 304.994 67.5603 304.659 68.231C304.525 68.5664 304.357 68.9017 304.156 69.2371C304.022 69.5053 303.888 69.8072 303.753 70.1425C303.284 71.0144 302.781 71.9199 302.244 72.8588C301.775 73.7307 301.205 74.5356 300.534 75.2733C299.327 77.822 298.053 80.4042 296.711 83.0199C295.37 85.5685 294.062 88.0501 292.788 90.4646C292.318 91.2024 291.983 91.8395 291.782 92.3761C291.58 92.8456 291.446 93.2815 291.379 93.6839C291.379 94.0193 291.211 94.3546 290.876 94.69C290.675 95.2936 290.474 95.8637 290.272 96.4003C290.138 96.9368 289.904 97.4398 289.568 97.9093C289.3 99.3178 288.864 100.592 288.26 101.732C287.724 102.805 287.288 104.013 286.953 105.354ZM333.418 112.073C332.525 112.073 331.838 111.695 331.358 110.94C330.946 110.184 330.671 109.326 330.534 108.364C330.465 107.403 330.465 106.647 330.534 106.098C330.946 102.938 332.01 99.7792 333.727 96.62C335.444 93.4607 337.573 90.6449 340.114 88.1724C342.724 85.7 345.471 83.983 348.356 83.0215C348.905 82.8154 349.386 82.6781 349.798 82.6094C350.279 82.5407 350.725 82.5064 351.137 82.5064C353.266 82.5064 354.331 83.3305 354.331 84.9788C354.331 85.803 354.056 86.6271 353.507 87.4513L352.683 88.7905C352.614 88.9966 352.511 89.0996 352.374 89.0996C352.236 89.0996 352.133 88.9966 352.065 88.7905C351.996 88.5845 352.03 88.3785 352.168 88.1724C352.305 87.9664 352.408 87.7604 352.477 87.5543C352.614 87.3483 352.751 87.1422 352.889 86.9362C353.232 86.2494 353.404 85.7343 353.404 85.3909C353.404 84.9102 353.198 84.6011 352.786 84.4637C352.442 84.2577 351.996 84.1547 351.446 84.1547C351.172 84.1547 350.863 84.189 350.519 84.2577C350.245 84.2577 349.97 84.2921 349.695 84.3607C348.253 84.8415 346.982 85.4596 345.883 86.2151C344.853 86.9705 343.823 87.9321 342.793 89.0996C341.557 90.4045 340.217 92.1215 338.775 94.2505C337.333 96.3109 336.062 98.4056 334.963 100.535C333.933 102.664 333.315 104.552 333.109 106.201C332.972 106.613 332.903 107.265 332.903 108.158C332.903 108.776 332.972 109.429 333.109 110.115C333.315 110.734 333.658 111.043 334.139 111.043C334.757 111.043 335.341 110.734 335.891 110.115C336.44 109.497 336.886 108.982 337.23 108.57C338.397 106.922 339.702 104.862 341.145 102.389C342.587 99.9166 343.72 97.5815 344.544 95.3838L344.75 94.2505C344.888 93.7011 345.162 93.083 345.574 92.3962C345.986 91.7094 346.57 91.366 347.326 91.366C347.944 91.366 348.253 91.7094 348.253 92.3962C348.253 92.4649 348.218 92.5336 348.15 92.6022C348.15 92.6709 348.15 92.7396 348.15 92.8083C347.875 94.3879 347.669 95.9675 347.532 97.5472C347.394 99.0581 347.326 100.603 347.326 102.183C347.326 104.999 347.6 107.094 348.15 108.467C348.699 109.772 349.386 110.425 350.21 110.425C351.034 110.425 351.927 109.978 352.889 109.085C353.919 108.192 354.88 107.197 355.773 106.098C356.735 104.93 357.456 104.037 357.937 103.419L360.203 100.329C360.409 100.054 360.581 99.9166 360.718 99.9166C360.855 99.9166 360.924 100.02 360.924 100.226C360.924 100.569 360.855 100.844 360.718 101.05C360.031 102.217 359.207 103.454 358.246 104.758C357.353 105.995 356.323 107.3 355.155 108.673C354.262 109.772 353.266 110.699 352.168 111.455C351.069 112.21 350.038 112.588 349.077 112.588C348.184 112.588 347.36 112.176 346.605 111.352C345.849 110.528 345.231 109.12 344.75 107.128C344.613 106.372 344.475 105.274 344.338 103.831C344.269 102.32 344.269 100.775 344.338 99.1955C343.926 100.226 343.342 101.462 342.587 102.904C341.831 104.346 340.938 105.789 339.908 107.231C338.947 108.605 337.882 109.772 336.715 110.734C335.616 111.626 334.517 112.073 333.418 112.073Z"/></svg></a>
   </div>
 </header>
@@ -966,6 +970,8 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
     <a href="#home" data-go="home">Work</a>
     <a href="#about" data-go="about">About</a>
     <button type="button" id="dkContact" aria-expanded="false" aria-controls="dkc">Contact</button>
+    <button class="snd" id="snd" type="button" aria-pressed="true" aria-label="Sound on" title="Sound on"><span class="snd-b" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></button>
+    <i class="dk-ind" aria-hidden="true"></i>
   </div>
 </nav>
 <main>
@@ -1597,14 +1603,14 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
   var sfx = (function(){
     var AC = null, on = true, lastHover = 0, btn = D.getElementById('snd');
     try { on = localStorage.getItem('maha-sound') !== 'off'; } catch(_) {}
-    function paint(){ if (!btn) return; btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.querySelector('.snd-t').textContent = on ? 'Sound on' : 'Sound off'; }
+    function paint(){ if (!btn) return; btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.setAttribute('aria-label', on ? 'Sound on' : 'Sound off'); btn.title = on ? 'Sound on' : 'Sound off'; }
     function ctx(){
       if (!AC){ var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; AC = new C(); }
       if (AC.state === 'suspended') AC.resume();
       return AC;
     }
     var OUT = null;
-    function out(c){ if (!OUT){ OUT = c.createGain(); OUT.gain.value = 1.6; OUT.connect(c.destination); } return OUT; }
+    function out(c){ if (!OUT){ OUT = c.createGain(); OUT.gain.value = .9; OUT.connect(c.destination); } return OUT; }
     /* soft musical notes: quick attack, exponential tail, a little stereo spread */
     function note(c, f, t, dur, peak, type, pan){
       var o = c.createOscillator(), g = c.createGain(), dst = g;
@@ -1624,29 +1630,27 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
       sN.connect(f); f.connect(g); g.connect(out(c)); sN.start(t); sN.stop(t + dur + .02);
     }
     function play(kind){
-      if (!on) return; var c = ctx(); if (!c || c.state !== 'running') return; var t = c.currentTime + .005;
+      if (!on) return; if (btn){ btn.classList.remove('play'); void btn.offsetWidth; btn.classList.add('play'); } var c = ctx(); if (!c || c.state !== 'running') return; var t = c.currentTime + .005;
       if (kind === 'click'){ note(c, 739.99, t, .18, .04, 'triangle'); note(c, 1108.73, t + .03, .2, .02); }
       else if (kind === 'hover'){ note(c, 1479.98, t, .07, .012); }
       else if (kind === 'open'){ [369.99, 554.37, 880].forEach(function(f, i){ note(c, f, t + i * .035, 1.3, .035, 'sine', (i - 1) * .3); }); air(c, t, .4, .05, 500, 2400); }
       else if (kind === 'page'){ [369.99, 554.37, 880].forEach(function(f, i){ note(c, f, t + i * .035, .5, .014, 'sine', (i - 1) * .3); }); air(c, t, .4, .008, 500, 2400); }
       else if (kind === 'close'){ note(c, 554.37, t, .35, .035).frequency.exponentialRampToValueAtTime(369.99, t + .25); air(c, t, .25, .03, 2400, 500); }
-      else if (kind === 'toggle'){ if (on) [369.99, 554.37, 739.99].forEach(function(f, i){ note(c, f, t + i * .06, .3, .04, 'triangle'); }); }
+      else if (kind === 'toggle'){ note(c, 739.99, t, .25, .03, 'triangle'); note(c, 1108.73, t + .06, .3, .02); }
     }
     /* browsers only allow sound after a touch or click: wake the audio on the first one */
     ['pointerdown','touchend','click','keydown'].forEach(function(ev){ D.addEventListener(ev, function(){ if (on) ctx(); }, {passive:true, capture:true}); });
-    var HIT = 'a, button, [data-go], #heroLink, .work2, .fig, .shy, [data-copy], .dk-pill a';
+    /* one sound per action: open a project, switch a tab, open contact, copy. Nothing on hover or random taps */
     D.addEventListener('pointerdown', function(e){
-      var el = e.target.closest && e.target.closest(HIT); if (!el || el === btn || btn.contains(e.target)) return;
-      if (!ctx()) return;
-      setTimeout(function(){ play(el.closest('#heroLink, .work2') && matchMedia('(hover:none),(pointer:coarse)').matches ? 'open' : 'click'); }, 0);
+      var t = e.target; if (!t.closest || (btn && btn.contains(t))) return;
+      var k = t.closest('#heroLink, .work2, .stage .tag') ? 'open'
+            : t.closest('#dkContact') ? (D.getElementById('dock').classList.contains('open') ? 'close' : 'click')
+            : t.closest('.dk-pill a[data-go], .nav .brand') ? (/project|shyatin|hanaji/.test(D.body.dataset.page || '') ? 'close' : 'click')
+            : t.closest('[data-copy], .next a, a[data-go]') ? 'click' : null;
+      if (!k || !ctx()) return;
+      var a = t.closest('a[data-go]'); if (a && a.getAttribute('aria-current') === 'page') return;
+      setTimeout(function(){ play(k); }, 0);
     }, {passive:true});
-    if (matchMedia('(hover:hover) and (pointer:fine)').matches){
-      D.addEventListener('pointerover', function(e){
-        var el = e.target.closest && e.target.closest(HIT); if (!el) return;
-        if (e.relatedTarget && el.contains(e.relatedTarget)) return;
-        var now = Date.now(); if (now - lastHover < 70) return; lastHover = now; play('hover');
-      }, {passive:true});
-    }
     if (btn) btn.addEventListener('click', function(){
       on = !on; try { localStorage.setItem('maha-sound', on ? 'on' : 'off'); } catch(_) {}
       paint(); if (on){ ctx(); setTimeout(function(){ play('toggle'); }, 30); }
@@ -1657,12 +1661,13 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
 
   /* ---- routing with a blur-focus page change ---- */
   function name(){ var h = (location.hash || '').replace('#',''); return pages[h] ? h : 'home'; }
+  function mark(n){ D.querySelectorAll('.dk-pill a[data-go]').forEach(function(a){ if (a.dataset.go === (n === 'project' || n === 'shyatin' || n === 'hanaji' ? 'home' : n)) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); }); }
   function show(n, first){
     var nx = pages[n], tone = n;
     function swap(){
       if (cur) { cur.classList.remove('active','leaving','pg-out'); }
       nx.classList.add('active'); cur = nx; D.body.dataset.page = n; tint();
-      D.querySelectorAll('.dk-pill a[data-go]').forEach(function(a){ if (a.dataset.go === (n === 'project' || n === 'shyatin' || n === 'hanaji' ? 'home' : n)) a.setAttribute('aria-current','page'); else a.removeAttribute('aria-current'); });
+      mark(n);
       D.title = (n === 'home' ? 'Maha Portfolio Site' : n === 'about' ? 'About · Maha' : n === 'shyatin' ? 'Shyatin · Maha' : n === 'hanaji' ? 'Hanaji · Maha' : 'TRY · Maha');
       scrollTo(0, 0);
       if (!first) nx.querySelectorAll('[data-reveal].in, .rail.in, .st-h.in').forEach(function(el){ el.classList.remove('in'); if (io) io.observe(el); });
@@ -1672,7 +1677,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
     if (first || !cur){ swap(); intro(nx); return; }
     if (cur === nx) return;
     if (busy){ pend = true; return; }
-    busy = true; sfx(n === 'home' && /project|shyatin|hanaji/.test(cur.dataset.name || '') ? 'close' : 'page');
+    busy = true; mark(n);
     var t0 = Date.now(), ready = warm(nx), done = false, was = cur;
     leave(was);                                      /* words slide up behind a mask, pictures fade */
     function go(){
@@ -1809,6 +1814,28 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
     var label = c.textContent, t;
     c.addEventListener('click', function(){ copy(c.dataset.copy, c.dataset.ok); c.textContent = 'Copied ✓'; clearTimeout(t); t = setTimeout(function(){ c.textContent = label; }, 1400); });
   });
+  /* ---- dock: sliding tab highlight ---- */
+  (function(){
+    var pill = D.querySelector('.dk-pill'), ind = pill && pill.querySelector('.dk-ind'); if (!ind) return;
+    pill.classList.add('ind'); var L = null, R = null;
+    D.querySelectorAll('.dk-card').forEach(function(c){ Array.prototype.forEach.call(c.children, function(x, i){ x.style.setProperty('--n', i); }); });
+    function target(){ return dk.classList.contains('open') ? dc : pill.querySelector('a[aria-current="page"]'); }
+    function place(anim){
+      var el = target(); if (!el){ ind.classList.remove('on'); return; }
+      var pw = pill.clientWidth, l = el.offsetLeft, r = pw - (el.offsetLeft + el.offsetWidth);
+      if (!anim || L === null){ ind.style.transition = 'none'; }
+      var right = L !== null && l > L;            /* moving right: right edge leads */
+      ind.style.setProperty('--dl', right ? '.055s' : '0s'); ind.style.setProperty('--dr', right ? '0s' : '.055s');
+      ind.style.setProperty('--l', l + 'px'); ind.style.setProperty('--r', r + 'px'); ind.classList.add('on');
+      if (!anim || L === null){ void ind.offsetWidth; ind.style.transition = ''; }
+      L = l; R = r;
+    }
+    new MutationObserver(function(){ place(true); }).observe(pill, {subtree:true, attributes:true, attributeFilter:['aria-current']});
+    new MutationObserver(function(){ place(true); }).observe(dk, {attributes:true, attributeFilter:['class']});
+    addEventListener('resize', function(){ place(false); });
+    if (D.fonts && D.fonts.ready) D.fonts.ready.then(function(){ place(false); });
+    place(false);
+  })();
   /* ---- header slides away on scroll down, returns on scroll up ---- */
   var nv = D.getElementById('nav'), ly = scrollY;
   addEventListener('scroll', function(){
