@@ -1643,9 +1643,15 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
       if (!on && force !== true) return; if (btn){ btn.classList.remove('play'); void btn.offsetWidth; btn.classList.add('play'); }
       var c = ctx(); if (!c || c.state !== 'running') return; var t = c.currentTime + .005;
       if (typeof kind === 'number'){ mar(c, SCALE[kind % SCALE.length] * 1.5, t, .16, .03, ((kind % 5) - 2) * .15); }   /* character hover / swipe */
-      else if (kind === 'tick'){ pop(c, 1760, t, .05, .022); }                                                      /* project hover */
+      else if (kind === 'tick'){ var d1 = note(c, 523.25, t, .14, .03, 'sine'); d1.frequency.setValueAtTime(440, t); d1.frequency.exponentialRampToValueAtTime(783.99, t + .06); }   /* project hover: soft water-drop bloop */
       else if (kind === 'click'){ pop(c, 1318.5, t, .06, .03); mar(c, 1046.5, t + .004, .12, .025); }               /* tabs, copy */
-      else if (kind === 'open'){ mar(c, 783.99, t, .16, .04, -.2); mar(c, 1174.66, t + .055, .26, .04, .2); pop(c, 2349.3, t + .055, .05, .012); }   /* choose a project: pop-ding up */
+      else if (kind === 'open'){   /* choose a project: quick rising swoop, then a bright two-note chime (like stepping into something) */
+        var sw = note(c, 392, t, .16, .03, 'sine'); sw.frequency.setValueAtTime(392, t); sw.frequency.exponentialRampToValueAtTime(1174.66, t + .12);
+        air(c, t, .2, .012, 600, 3500);
+        mar(c, 1318.51, t + .11, .22, .035, -.2); mar(c, 1975.53, t + .16, .4, .03, .2); }
+      else if (kind === 'link'){ pop(c, 1567.98, t, .05, .018); }                                                    /* About: links */
+      else if (kind === 'dots'){ for (var k = 0; k < 6; k++){ pop(c, 1800 + Math.random() * 1600, t + k * .04 + Math.random() * .02, .04, .01, Math.random() * 1.2 - .6); } }   /* About: dotted portrait shimmer */
+      else if (kind === 'role'){ var lv = force || 0; mar(c, [1046.5, 880, 783.99, 659.25, 587.33, 523.25][lv] || 523.25, t, .14, .03 * Math.max(.2, 1 - lv * .17)); }   /* About: role words, quieter as they fade */
       else if (kind === 'close'){ mar(c, 1046.5, t, .12, .035, .2); mar(c, 698.46, t + .055, .22, .035, -.2); }   /* back to Work: down */
       else if (kind === 'hover'){ [880, 1174.66, 1567.98].forEach(function(f, i){ pop(c, f, t + i * .045, .09, .03, (i - 1) * .35); }); pop(c, 2349.3, t + .15, .07, .014); }   /* logo: bubbly trill */
       else if (kind === 'on'){ [523.25, 659.25, 783.99, 1046.5].forEach(function(f, i){ mar(c, f, t + i * .045, .18, .03, (i - 1.5) * .2); }); }
@@ -1702,6 +1708,20 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
         } was = now;
       }).observe(rail, {attributes:true, attributeFilter:['class']});
     })();
+    /* About page hovers (mouse only): links pop, the dotted portrait shimmers, the role words step down and fade */
+    if (matchMedia('(hover:hover) and (pointer:fine)').matches){
+      var aIn = null, at = 0;
+      D.addEventListener('pointerover', function(e){
+        if (D.body.dataset.page !== 'about' || !e.target.closest) return;
+        var el = e.target.closest('#p-about .ai-v, #p-about .pt-fx, #p-about .rl-f, #p-about .ainfo dd');
+        if (el === aIn) return; aIn = el; if (!el) return;
+        var now = Date.now(); if (now - at < 60) return; at = now;
+        if (el.classList.contains('pt-fx')) play('dots');
+        else if (el.classList.contains('ai-v')) play('link');
+        else if (el.classList.contains('rl-f')){ var i = [].indexOf.call(el.parentNode.querySelectorAll('.rl-f'), el); play('role', i + 1); }
+        else if (el.querySelector('.rl-f')) play('role', 0);
+      }, {passive:true});
+    }
     /* logo hover (mouse only): a small bright tick, like the links on 6G */
     var brand = D.querySelector('.nav .brand');
     if (brand && matchMedia('(hover:hover) and (pointer:fine)').matches) brand.addEventListener('pointerenter', function(){
