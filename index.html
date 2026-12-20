@@ -1632,7 +1632,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
     function play(kind, force){
       if (!on && !force) return; if (btn){ btn.classList.remove('play'); void btn.offsetWidth; btn.classList.add('play'); } var c = ctx(); if (!c || c.state !== 'running') return; var t = c.currentTime + .005;
       if (kind === 'click'){ note(c, 739.99, t, .18, .04, 'triangle'); note(c, 1108.73, t + .03, .2, .02); }
-      else if (kind === 'hover'){ note(c, 1479.98, t, .07, .012); }
+      else if (kind === 'hover'){ note(c, 1479.98, t, .09, .02); note(c, 2217.46, t + .025, .08, .008); }
       else if (kind === 'open'){ note(c, 92.5, t, .6, .08); note(c, 185, t, .35, .035); note(c, 1108.73, t + .015, .14, .022, 'triangle'); air(c, t, .35, .02, 3000, 300); }
       else if (kind === 'page'){ [369.99, 554.37, 880].forEach(function(f, i){ note(c, f, t + i * .035, .5, .014, 'sine', (i - 1) * .3); }); air(c, t, .4, .008, 500, 2400); }
       else if (kind === 'close'){ note(c, 554.37, t, .35, .035).frequency.exponentialRampToValueAtTime(369.99, t + .25); air(c, t, .25, .03, 2400, 500); }
@@ -1652,6 +1652,11 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
       var a = t.closest('a[data-go]'); if (a && a.dataset.go === (D.body.dataset.page || '')) return;   /* already there: stay quiet */
       setTimeout(function(){ play(k); }, 0);
     }, {passive:true});
+    /* logo hover (mouse only): a small bright tick, like the links on 6G */
+    var brand = D.querySelector('.nav .brand');
+    if (brand && matchMedia('(hover:hover) and (pointer:fine)').matches) brand.addEventListener('pointerenter', function(){
+      var now = Date.now(); if (now - lastHover < 250) return; lastHover = now; play('hover');
+    });
     if (btn) btn.addEventListener('click', function(){
       on = !on; try { localStorage.setItem('maha-sound', on ? 'on' : 'off'); } catch(_) {}
       paint(); ctx(); setTimeout(function(){ play(on ? 'on' : 'off', true); }, 30);   /* like 6G: rising chime on, falling chirp off */
