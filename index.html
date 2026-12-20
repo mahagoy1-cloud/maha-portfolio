@@ -1653,9 +1653,9 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
       if (!on && force !== true) return; if (btn){ btn.classList.remove('play'); void btn.offsetWidth; btn.classList.add('play'); }
       var c = ctx(); if (!c || c.state !== 'running') return; var t = c.currentTime + .005;
       if (typeof kind === 'number'){ mar(c, SCALE[kind % SCALE.length] * 1.5, t, .16, .03, ((kind % 5) - 2) * .15); }   /* character hover / swipe */
-      else if (kind === 'tick'){   /* project hover: a soft felt tap with a little breath, low and calm */
-        var ft = note(c, 349.23, t, .12, .04, 'sine'); ft.frequency.setValueAtTime(392, t); ft.frequency.exponentialRampToValueAtTime(349.23, t + .03);
-        note(c, 698.46, t, .05, .008, 'triangle'); burst(c, t, .05, .012, 'lowpass', 900, 1); }
+      else if (kind === 'tick'){   /* project hover: a small, soft taste of the "open" sound — a gentle rising breath and one glassy note */
+        var hv = note(c, 523.25, t, .18, .02, 'sine'); hv.frequency.setValueAtTime(392, t); hv.frequency.exponentialRampToValueAtTime(783.99, t + .1);
+        air(c, t, .16, .008, 800, 3000); mar(c, 1318.51, t + .08, .18, .012, .15); }
       else if (kind === 'click'){ pop(c, 1318.5, t, .06, .03); mar(c, 1046.5, t + .004, .12, .025); }               /* tabs, copy */
       else if (kind === 'open'){   /* choose a project: quick rising swoop, then a bright two-note chime (like stepping into something) */
         var sw = note(c, 392, t, .16, .03, 'sine'); sw.frequency.setValueAtTime(392, t); sw.frequency.exponentialRampToValueAtTime(1174.66, t + .12);
