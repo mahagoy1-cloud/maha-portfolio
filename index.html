@@ -689,6 +689,19 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
 .shy-wrap .shy[data-proj="Shyatin"]{rotate:0deg; animation:bob 8s ease-in-out -3s infinite; transition:scale .9s cubic-bezier(.22,.8,.2,1), rotate 1s cubic-bezier(.22,.8,.2,1); will-change:rotate,scale,translate}
 @media (hover:hover) and (pointer:fine){.shy-wrap:hover .shy[data-proj="Shyatin"]{scale:1.03; rotate:-4deg}}
 @media (prefers-reduced-motion:reduce){.shy-wrap .shy[data-proj="Shyatin"]{animation:none}}
+/* Shyatin: the little devils hide behind the shirt and pop their heads out on hover (tap on phones) */
+.sy-grp .sd{position:absolute; z-index:0; display:block; pointer-events:none; opacity:0; transform:translate(var(--hx),var(--hy)) scale(.55) rotate(0deg);
+  transition:transform .5s cubic-bezier(.5,0,.75,0), opacity .25s .2s}
+.sy-grp .sd img{display:block; width:100%; height:auto}
+.sy-grp .sd-a{left:4%; top:24%; width:15%; --hx:90%; --hy:10%; --r:-14deg}
+.sy-grp .sd-b{right:5%; top:3%; width:21%; --hx:-35%; --hy:70%; --r:9deg}
+.sy-grp .sd-c{right:5%; bottom:24%; width:13%; --hx:-95%; --hy:-10%; --r:12deg}
+.work2.live .sy-grp .sd{opacity:1; transform:translate(0,0) scale(1) rotate(var(--r)); transition:transform .75s cubic-bezier(.34,1.56,.64,1) var(--dl,0s), opacity .15s var(--dl,0s)}
+.sy-grp .sd-a{--dl:.05s}.sy-grp .sd-b{--dl:.15s}.sy-grp .sd-c{--dl:.25s}
+.work2.live .sy-grp .sd img{animation:sdwig 1.6s ease-in-out .8s infinite}
+@keyframes sdwig{50%{transform:rotate(-5deg) translateY(-3%)}}
+@media (hover:hover) and (pointer:fine){.sy-grp:hover .sd{opacity:1; transform:translate(0,0) scale(1) rotate(var(--r)); transition:transform .75s cubic-bezier(.34,1.56,.64,1) var(--dl,0s), opacity .15s var(--dl,0s)}
+  .sy-grp:hover .sd img{animation:sdwig 1.6s ease-in-out .8s infinite}}
 .shy-wrap .hn-bk{display:block; position:relative; z-index:1; isolation:isolate; width:min(calc(var(--ph)*.7),88%); margin-inline:auto; rotate:0deg; animation:bob 8s ease-in-out infinite; transition:scale .9s cubic-bezier(.22,.8,.2,1), rotate 1s cubic-bezier(.22,.8,.2,1); will-change:rotate,scale}
 .shy-wrap .hn-bk .shy{width:100%; display:block; z-index:1; opacity:1; transform:none}   /* no scroll zoom on the book itself: the leaflet + cover must stay locked to it */
 
@@ -984,7 +997,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
     </a><span class="tag" data-reveal style="--d:6"><i></i>TRY</span></div>
   </div>
   <div class="work2">
-    <div class="shy-wrap"><img class="shy" data-proj="Shyatin" data-cat="Merch · Branding" data-scrub src="img/s-merch-cut.webp" width="1800" height="1600" alt="White Shyatin t-shirt with the Shyatin logo" loading="lazy" decoding="async"><span class="bx" aria-hidden="true"><em>Merch · Branding</em></span><span class="bx-t" aria-hidden="true">SHYATIN<small>Brand &amp; Web</small></span></div>
+    <div class="shy-wrap sy-grp"><span class="sd sd-a" aria-hidden="true"><img src="img/s-d3.webp" alt="" width="430" height="583" loading="lazy" decoding="async"></span><span class="sd sd-b" aria-hidden="true"><img src="img/s-d2.webp" alt="" width="599" height="583" loading="lazy" decoding="async"></span><span class="sd sd-c" aria-hidden="true"><img src="img/s-d1.webp" alt="" width="482" height="555" loading="lazy" decoding="async"></span><img class="shy" data-proj="Shyatin" data-cat="Merch · Branding" data-scrub src="img/s-merch-cut.webp" width="1800" height="1600" alt="White Shyatin t-shirt with the Shyatin logo" loading="lazy" decoding="async"><span class="bx" aria-hidden="true"><em>Merch · Branding</em></span><span class="bx-t" aria-hidden="true">SHYATIN<small>Brand &amp; Web</small></span></div>
     <span class="tag" data-reveal><i></i>Shyatin</span>
   </div>
   <div class="work2" data-go="hanaji">
@@ -1656,6 +1669,9 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
       else if (kind === 'tick'){   /* project hover: a small, soft taste of the "open" sound — a gentle rising breath and one glassy note */
         var hv = note(c, 523.25, t, .18, .02, 'sine'); hv.frequency.setValueAtTime(392, t); hv.frequency.exponentialRampToValueAtTime(783.99, t + .1);
         air(c, t, .16, .008, 800, 3000); mar(c, 1318.51, t + .08, .18, .012, .15); }
+      else if (kind === 'devil'){   /* Shyatin: the devils' little snicker — three quick wobbly notes stepping down + a soft low tritone */
+        [739.99, 698.46, 659.25].forEach(function(f, i){ var o = note(c, f, t + .12 + i * .075, .07, .03, 'triangle', (i - 1) * .3); o.frequency.setValueAtTime(f * 1.06, t + .12 + i * .075); o.frequency.exponentialRampToValueAtTime(f, t + .15 + i * .075); });
+        note(c, 92.5, t, .35, .06, 'sine'); note(c, 130.81, t + .02, .3, .03, 'sine'); burst(c, t + .1, .25, .006, 'bandpass', 1400, 2); }
       else if (kind === 'success'){ mar(c, 1046.5, t, .18, .04, -.15); mar(c, 1567.98, t + .085, .4, .04, .15); pop(c, 2093, t + .17, .08, .014, .3); }   /* copied! bright two-step ding */
       else if (kind === 'click'){ pop(c, 1318.5, t, .06, .03); mar(c, 1046.5, t + .004, .12, .025); }               /* tabs, copy */
       else if (kind === 'open'){   /* choose a project: quick rising swoop, then a bright two-note chime (like stepping into something) */
@@ -1716,7 +1732,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
       D.addEventListener('pointerover', function(e){
         var cd = e.target.closest && e.target.closest('#heroLink, .work2 .shy-wrap');
         if (cd === inCard) return; inCard = cd; if (!cd) return;
-        var now = Date.now(); if (now - ct < 300) return; ct = now; play('tick');
+        var now = Date.now(); if (now - ct < 300) return; ct = now; play(cd.classList.contains('sy-grp') ? 'devil' : 'tick');
       }, {passive:true});
     }
     /* art styles: each character lands with a soft note, in step with its drop-in */
@@ -1795,7 +1811,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
     for (var e = el; e && e !== pg; e = e.parentElement){
       var c = getComputedStyle(e); if (c.visibility === 'hidden' || c.display === 'none' || parseFloat(c.opacity) < .05) return false;
     }
-    return !el.closest('.pk, .hn-poster, .hn-leaf, .hn-cv, .bx, .bx-t');
+    return !el.closest('.pk, .hn-poster, .hn-leaf, .hn-cv, .bx, .bx-t, .sd');
   }
   function onScreen(pg){
     var H = innerHeight, txt = [], pic = [];
@@ -1808,7 +1824,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
       /* pictures built from several layers (TRY phone + ticket/pot, Hanaji book + leaflet + poster) move as one piece */
       var fr = el.closest('.pt-fx, .intro-in figure, .cell');   /* framed pictures: fade the whole frame in place, never slide inside it */
       if (fr){ if (pic.indexOf(fr) < 0){ var rf = fr.getBoundingClientRect(); if (rf.bottom > 0 && rf.top < H){ fr._fade = 1; pic.push(fr); } } return; }
-      var g = el.closest('.hn-bk, .hero-link');
+      var g = el.closest('.hn-bk, .hero-link, .sy-grp');
       if (g){ if (pic.indexOf(g) < 0){ var rg = g.getBoundingClientRect(); if (rg.bottom > 0 && rg.top < H) pic.push(g); } return; }
       var r = el.getBoundingClientRect(); if (r.width > 60 && r.height > 60 && r.bottom > 0 && r.top < H && seen(el, pg) && !pic.some(function(p){ return p.contains(el); })) pic.push(el);
     });
