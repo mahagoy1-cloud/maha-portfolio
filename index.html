@@ -1633,6 +1633,16 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
     }
     var SCALE = [554.37, 622.25, 739.99, 830.61, 932.33, 1108.73, 1244.51, 1479.98];   /* F# major pentatonic, same key as the other sounds */
     /* playful console-style UI sounds (original, made live): round bubbly pops + short woody marimba notes */
+    function burst(c, t, dur, peak, type, f, q, pan){
+      var n = Math.max(1, Math.floor(c.sampleRate * dur)), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
+      for (var i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (.6 + .4 * Math.sin(i / n * Math.PI * (6 + Math.random())));
+      var sN = c.createBufferSource(), fl = c.createBiquadFilter(), g = c.createGain(), dst = g; sN.buffer = buf;
+      fl.type = type; fl.frequency.value = f; fl.Q.value = q || 1;
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(peak, t + Math.min(.01, dur * .3)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      sN.connect(fl); fl.connect(g);
+      if (pan && c.createStereoPanner){ var sp = c.createStereoPanner(); sp.pan.value = pan; g.connect(sp); dst = sp; }
+      dst.connect(out(c)); sN.start(t); sN.stop(t + dur + .02);
+    }
     function pop(c, f, t, dur, peak, pan){            /* bubble pop: pitch springs down fast */
       var o = note(c, f, t, dur, peak, 'sine', pan); o.frequency.setValueAtTime(f * 1.7, t); o.frequency.exponentialRampToValueAtTime(f, t + .018); return o;
     }
@@ -1643,14 +1653,21 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
       if (!on && force !== true) return; if (btn){ btn.classList.remove('play'); void btn.offsetWidth; btn.classList.add('play'); }
       var c = ctx(); if (!c || c.state !== 'running') return; var t = c.currentTime + .005;
       if (typeof kind === 'number'){ mar(c, SCALE[kind % SCALE.length] * 1.5, t, .16, .03, ((kind % 5) - 2) * .15); }   /* character hover / swipe */
-      else if (kind === 'tick'){ var d1 = note(c, 523.25, t, .14, .03, 'sine'); d1.frequency.setValueAtTime(440, t); d1.frequency.exponentialRampToValueAtTime(783.99, t + .06); }   /* project hover: soft water-drop bloop */
+      else if (kind === 'tick'){   /* project hover: a soft felt tap with a little breath, low and calm */
+        var ft = note(c, 349.23, t, .12, .04, 'sine'); ft.frequency.setValueAtTime(392, t); ft.frequency.exponentialRampToValueAtTime(349.23, t + .03);
+        note(c, 698.46, t, .05, .008, 'triangle'); burst(c, t, .05, .012, 'lowpass', 900, 1); }
       else if (kind === 'click'){ pop(c, 1318.5, t, .06, .03); mar(c, 1046.5, t + .004, .12, .025); }               /* tabs, copy */
       else if (kind === 'open'){   /* choose a project: quick rising swoop, then a bright two-note chime (like stepping into something) */
         var sw = note(c, 392, t, .16, .03, 'sine'); sw.frequency.setValueAtTime(392, t); sw.frequency.exponentialRampToValueAtTime(1174.66, t + .12);
         air(c, t, .2, .012, 600, 3500);
         mar(c, 1318.51, t + .11, .22, .035, -.2); mar(c, 1975.53, t + .16, .4, .03, .2); }
       else if (kind === 'link'){ pop(c, 1567.98, t, .05, .018); }                                                    /* About: links */
-      else if (kind === 'dots'){ for (var k = 0; k < 6; k++){ pop(c, 1800 + Math.random() * 1600, t + k * .04 + Math.random() * .02, .04, .01, Math.random() * 1.2 - .6); } }   /* About: dotted portrait shimmer */
+      else if (kind === 'dots'){   /* About portrait: dark — a low detuned tritone hum, a breathy whisper and a faint crackle */
+        note(c, 73.42, t, .9, .07, 'sine', -.2); note(c, 103.83, t + .02, .8, .045, 'sine', .2); note(c, 74.1, t, .9, .03, 'triangle');
+        burst(c, t + .03, .55, .02, 'bandpass', 520, 1.4);
+        for (var k = 0; k < 5; k++) burst(c, t + .05 + Math.random() * .4, .012, .02, 'highpass', 3000, 1); }
+      else if (kind === 'pencil'){   /* sketchbook: a few quick pencil strokes on paper */
+        for (var q = 0; q < 3; q++) burst(c, t + q * .075 + Math.random() * .015, .045 + Math.random() * .04, .03, 'bandpass', 3200 + Math.random() * 1800, 2.2, Math.random() * .6 - .3); }
       else if (kind === 'role'){ var lv = force || 0; mar(c, [1046.5, 880, 783.99, 659.25, 587.33, 523.25][lv] || 523.25, t, .14, .03 * Math.max(.2, 1 - lv * .17)); }   /* About: role words, quieter as they fade */
       else if (kind === 'close'){ mar(c, 1046.5, t, .12, .035, .2); mar(c, 698.46, t + .055, .22, .035, -.2); }   /* back to Work: down */
       else if (kind === 'hover'){ [880, 1174.66, 1567.98].forEach(function(f, i){ pop(c, f, t + i * .045, .09, .03, (i - 1) * .35); }); pop(c, 2349.3, t + .15, .07, .014); }   /* logo: bubbly trill */
@@ -1713,10 +1730,11 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
       var aIn = null, at = 0;
       D.addEventListener('pointerover', function(e){
         if (D.body.dataset.page !== 'about' || !e.target.closest) return;
-        var el = e.target.closest('#p-about .ai-v, #p-about .pt-fx, #p-about .rl-f, #p-about .ainfo dd');
+        var el = e.target.closest('#p-about .ai-v, #p-about .pt-fx, #p-about .rl-f, #p-about .ainfo dd, #gSk .cell');
         if (el === aIn) return; aIn = el; if (!el) return;
         var now = Date.now(); if (now - at < 60) return; at = now;
-        if (el.classList.contains('pt-fx')) play('dots');
+        if (el.classList.contains('cell')) play('pencil');
+        else if (el.classList.contains('pt-fx')) play('dots');
         else if (el.classList.contains('ai-v')) play('link');
         else if (el.classList.contains('rl-f')){ var i = [].indexOf.call(el.parentNode.querySelectorAll('.rl-f'), el); play('role', i + 1); }
         else if (el.querySelector('.rl-f')) play('role', 0);
