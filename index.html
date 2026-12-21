@@ -57,6 +57,9 @@ a,button,[data-go],[data-proj]{touch-action:manipulation; -webkit-tap-highlight-
 }
 @keyframes lgf{0%{transform:none}25%{transform:translateY(-4px) rotate(-12deg) scale(1.12)}55%{transform:translateY(0) rotate(7deg) scale(1.06)}80%{transform:rotate(-3deg) scale(1.04)}100%{transform:scale(1.04)}}
 @keyframes lge{50%{transform:scaleY(.08)}}
+/* phones: the same logo dance on tap */
+.brand.tap .lf,.brand.tap .le,.brand.tap .lw{transform-box:fill-box; transform-origin:center}
+.brand.tap .lf{animation:lgf 1s cubic-bezier(.3,1.5,.5,1) both}.brand.tap .le{animation:lge .55s ease-in-out .3s 2 both}.brand.tap .lw{animation:lgm .9s cubic-bezier(.3,1.4,.5,1) both}
 @keyframes lgm{0%{transform:none}30%{transform:translateX(5px) skewX(-8deg)}60%{transform:translateX(-1px) skewX(3deg)}100%{transform:translateX(2px)}}
 @media (prefers-reduced-motion:reduce) and (min-width:99999px){.brand:hover .lf,.brand:hover .le,.brand:hover .lw{animation:none}}
 .logo{display:block; height:28px; width:auto; aspect-ratio:372/112; overflow:visible; --ink:var(--logo-ink); --eye:var(--logo-eye)}
@@ -1705,6 +1708,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
     /* one sound per action: open a project, switch a tab, open contact, copy. Nothing on hover or random taps */
     D.addEventListener('pointerdown', function(e){
       var t = e.target; if (!t.closest || (btn && btn.contains(t))) return;
+      if (t.closest('.nav .brand') && !matchMedia('(hover:hover) and (pointer:fine)').matches) return;   /* phones: the logo has its own tap sound */
       var k = t.closest('#heroLink, .work2, .stage .tag') ? 'open'
             : t.closest('#dkContact') ? (D.getElementById('dock').classList.contains('open') ? 'close' : 'click')
             : t.closest('.dk-pill a[data-go], .nav .brand') ? (/project|shyatin|hanaji/.test(D.body.dataset.page || '') ? 'close' : 'click')
@@ -1767,6 +1771,12 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
     }
     /* logo hover (mouse only): a small bright tick, like the links on 6G */
     var brand = D.querySelector('.nav .brand');
+    /* phones: tapping the logo plays its little dance + the logo sound (no hover there) */
+    if (brand && !matchMedia('(hover:hover) and (pointer:fine)').matches) brand.addEventListener('pointerdown', function(){
+      brand.classList.remove('tap'); void brand.offsetWidth; brand.classList.add('tap');
+      clearTimeout(brand._t); brand._t = setTimeout(function(){ brand.classList.remove('tap'); }, 1500);
+      ctx(); setTimeout(function(){ play('hover'); }, 0);
+    }, {passive:true});
     if (brand && matchMedia('(hover:hover) and (pointer:fine)').matches) brand.addEventListener('pointerenter', function(){
       var now = Date.now(); if (now - lastHover < 250) return; lastHover = now; play('hover');
     });
