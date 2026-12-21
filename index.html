@@ -74,10 +74,10 @@ a,button,[data-go],[data-proj]{touch-action:manipulation; -webkit-tap-highlight-
 .page.pg-out{animation:pgout .38s cubic-bezier(.55,0,.8,.2) both; pointer-events:none}
 @keyframes pgout{to{opacity:0; translate:0 -28px}}
 /* sound toggle: a tiny waveform inside the dock; flat line when off, wiggles only while a sound plays */
-.dk-pill .snd{display:grid; place-items:center; padding:11px 16px 11px 12px; background:none; border:0; color:inherit; cursor:pointer}
-.snd-b{display:flex; align-items:center; gap:2px; height:14px}
-.snd-b i{display:block; width:2px; height:14px; background:currentColor; border-radius:1px; transform:scaleY(var(--h,.2)); transition:transform .45s cubic-bezier(.16,1,.3,1)}
-.snd-b i:nth-child(1){--h:.35}.snd-b i:nth-child(2){--h:.7}.snd-b i:nth-child(3){--h:1}.snd-b i:nth-child(4){--h:.6}.snd-b i:nth-child(5){--h:.3}
+.dk-pill .snd{display:grid; place-items:center; padding:11px 24px 11px 18px; background:none; border:0; color:inherit; cursor:pointer}
+.snd-b{display:flex; align-items:center; gap:3px; height:11px}   /* same height as the tab letters */
+.snd-b i{display:block; width:1.6px; height:11px; background:currentColor; border-radius:1px;   /* same stroke as Inter 500 at 15px */ transform:scaleY(var(--h,.2)); transition:transform .45s cubic-bezier(.16,1,.3,1)}
+.snd-b i:nth-child(1){--h:.45}.snd-b i:nth-child(2){--h:.8}.snd-b i:nth-child(3){--h:1}.snd-b i:nth-child(4){--h:.7}.snd-b i:nth-child(5){--h:.45}
 .snd[aria-pressed="false"] .snd-b i{--h:.12; opacity:.55}
 .snd.play .snd-b i{animation:eq .5s ease-in-out 2}
 .snd.play .snd-b i:nth-child(2){animation-delay:-.2s}.snd.play .snd-b i:nth-child(4){animation-delay:-.35s}
