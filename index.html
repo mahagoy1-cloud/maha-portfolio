@@ -1626,7 +1626,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
   /* ---- interface sounds (made live with Web Audio, no files) ---- */
   var sfx = (function(){
     var AC = null, on = true, lastHover = 0, btn = D.getElementById('snd');
-    on = false; try { on = localStorage.getItem('maha-sound') === 'on'; } catch(_) {}   /* off by default: the visitor turns it on */
+    on = false;   /* always starts off (also after refresh): browsers block sound until a tap, so the icon never claims sound that isn't there */
     function paint(){ if (!btn) return; btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.setAttribute('aria-label', on ? 'Sound on' : 'Sound off'); btn.title = on ? 'Sound on' : 'Sound off'; }
     function ctx(){
       if (!AC){ var C = window.AudioContext || window.webkitAudioContext; if (!C) return null; AC = new C(); }
@@ -1781,7 +1781,7 @@ body[data-page="hanaji"]{--bg:#FFFFFF}
       var now = Date.now(); if (now - lastHover < 250) return; lastHover = now; play('hover');
     });
     if (btn) btn.addEventListener('click', function(){
-      on = !on; try { localStorage.setItem('maha-sound', on ? 'on' : 'off'); } catch(_) {}
+      on = !on;
       paint(); ctx(); setTimeout(function(){ play(on ? 'on' : 'off', true); }, 30);   /* like 6G: rising chime on, falling chirp off */
     });
     paint();
