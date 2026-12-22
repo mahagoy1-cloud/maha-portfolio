@@ -155,6 +155,15 @@ body[data-page="project"] .dk-pill,body[data-page="project"] .dk-card{background
 body[data-page="project"] .dk-pill::before,body[data-page="project"] .dk-card::before{background:linear-gradient(140deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 70%, rgba(255,255,255,.07) 100%)}
 body[data-page="project"] .dk-ind{background:rgba(255,255,255,.16)!important; box-shadow:inset 0 1px 0 rgba(255,255,255,.3), inset 0 0 0 .6px rgba(255,255,255,.18)!important}
 @media (hover:hover) and (pointer:fine){.dk-pill a:hover,.dk-pill button:not(.snd):hover{background:rgba(255,255,255,.3)} body[data-page="project"] .dk-pill a:hover,body[data-page="project"] .dk-pill button:not(.snd):hover{background:rgba(255,255,255,.08)}}
+/* glass rim: one even 1px edge all round (light catches the corners), same on light and dark pages */
+.dk-pill,.dk-card{box-shadow:0 0 0 .5px rgba(0,0,0,.07), 0 10px 30px rgba(0,0,0,.1), 0 1px 2px rgba(0,0,0,.05)!important}
+.dk-pill::after,.dk-card::after{content:""; position:absolute; inset:0; z-index:3; border-radius:inherit; padding:1px; pointer-events:none;
+  background:linear-gradient(135deg, rgba(255,255,255,.95), rgba(255,255,255,.45) 35%, rgba(255,255,255,.45) 65%, rgba(255,255,255,.9));
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask:linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)}
+.dk-ind{box-shadow:0 0 0 .5px rgba(0,0,0,.06), 0 2px 8px rgba(0,0,0,.06)!important}
+body[data-page="project"] .dk-pill,body[data-page="project"] .dk-card{box-shadow:0 0 0 .5px rgba(0,0,0,.4), 0 10px 30px rgba(0,0,0,.35)!important}
+body[data-page="project"] .dk-pill::after,body[data-page="project"] .dk-card::after{background:linear-gradient(135deg, rgba(255,255,255,.3), rgba(255,255,255,.12) 35%, rgba(255,255,255,.12) 65%, rgba(255,255,255,.26))}
+body[data-page="project"] .dk-ind{box-shadow:0 0 0 1px rgba(255,255,255,.14)!important}
 @media (prefers-reduced-motion:reduce) and (min-width:99999px){.dk-card{transition:opacity .2s, visibility 0s!important; translate:0 0; scale:1}}
 /* glass dock + hiding header */
 .nav::before{display:none}
