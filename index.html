@@ -142,6 +142,19 @@ body[data-page="project"] .dock{--dk-bg:#2a2930; --dk-ink:#fff; --dk-on:#45444d;
 @media (max-width:900px){.dk-pill,.dk-card{box-shadow:0 2px 12px rgba(0,0,0,.12), inset 0 1px 0 rgba(255,255,255,.5)!important}body[data-page="project"] .dk-pill,body[data-page="project"] .dk-card{box-shadow:0 2px 12px rgba(0,0,0,.3), inset 0 1px 0 rgba(255,255,255,.12)!important}}
 @media (max-width:520px){.dk-cards{justify-self:stretch; width:auto}.dk-pill{justify-self:center}.dk-pill a,.dk-pill button{padding:11px 22px}}
 .foot-row{font-size:13px; color:var(--muted); justify-content:space-between; padding-block:34px 120px!important}
+/* ---- menu: clear "liquid glass" (like Apple's newest look): see-through, frosted, bright rim + soft sheen ---- */
+.dk-pill,.dk-card{background:rgba(255,255,255,.16)!important; -webkit-backdrop-filter:blur(7px) saturate(200%) brightness(1.06); backdrop-filter:blur(7px) saturate(200%) brightness(1.06);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.85), inset 0 -1px 0 rgba(255,255,255,.3), inset 0 0 0 .6px rgba(255,255,255,.55), 0 10px 30px rgba(0,0,0,.12), 0 1px 2px rgba(0,0,0,.06)!important}
+.dk-pill::before,.dk-card::before{content:""; position:absolute; inset:0; z-index:-2; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(140deg, rgba(255,255,255,.55) 0%, rgba(255,255,255,0) 38%, rgba(255,255,255,0) 66%, rgba(255,255,255,.22) 100%)}
+.dk-card{position:relative; isolation:isolate}
+.dk-pill .dk-ind{} .dk-card{-webkit-backdrop-filter:blur(12px) saturate(200%) brightness(1.08)!important; backdrop-filter:blur(12px) saturate(200%) brightness(1.08)!important; background:rgba(255,255,255,.3)!important}
+.dk-ind{background:rgba(255,255,255,.55)!important; box-shadow:inset 0 1px 0 rgba(255,255,255,.95), inset 0 0 0 .6px rgba(255,255,255,.7), 0 2px 10px rgba(0,0,0,.08)!important}
+body[data-page="project"] .dk-pill,body[data-page="project"] .dk-card{background:rgba(30,29,36,.3)!important; -webkit-backdrop-filter:blur(8px) saturate(170%) brightness(.95)!important; backdrop-filter:blur(8px) saturate(170%) brightness(.95)!important;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.28), inset 0 0 0 .6px rgba(255,255,255,.16), 0 10px 30px rgba(0,0,0,.35)!important}
+body[data-page="project"] .dk-pill::before,body[data-page="project"] .dk-card::before{background:linear-gradient(140deg, rgba(255,255,255,.16) 0%, rgba(255,255,255,0) 40%, rgba(255,255,255,0) 70%, rgba(255,255,255,.07) 100%)}
+body[data-page="project"] .dk-ind{background:rgba(255,255,255,.16)!important; box-shadow:inset 0 1px 0 rgba(255,255,255,.3), inset 0 0 0 .6px rgba(255,255,255,.18)!important}
+@media (hover:hover) and (pointer:fine){.dk-pill a:hover,.dk-pill button:not(.snd):hover{background:rgba(255,255,255,.3)} body[data-page="project"] .dk-pill a:hover,body[data-page="project"] .dk-pill button:not(.snd):hover{background:rgba(255,255,255,.08)}}
 @media (prefers-reduced-motion:reduce) and (min-width:99999px){.dk-card{transition:opacity .2s, visibility 0s!important; translate:0 0; scale:1}}
 /* glass dock + hiding header */
 .nav::before{display:none}
